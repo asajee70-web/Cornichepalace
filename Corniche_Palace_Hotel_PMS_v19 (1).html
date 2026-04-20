@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1E3A5F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Corniche PMS">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjogIkNvcm5pY2hlIFBhbGFjZSBIb3RlbCBQTVMiLCAic2hvcnRfbmFtZSI6ICJDb3JuaWNoZSBQTVMiLCAiZGVzY3JpcHRpb24iOiAiSG90ZWwgUHJvcGVydHkgTWFuYWdlbWVudCBTeXN0ZW0iLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI0Y4RkFGQyIsICJ0aGVtZV9jb2xvciI6ICIjMUUzQTVGIiwgIm9yaWVudGF0aW9uIjogImFueSJ9">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjkwIiBmaWxsPSIjMUUzQTVGIi8+PHJlY3QgeD0iMTAwIiB5PSIxODAiIHdpZHRoPSIzMTIiIGhlaWdodD0iMjIwIiByeD0iMTYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii45NSIvPjx0ZXh0IHg9IjI1NiIgeT0iMTQwIiBmb250LXNpemU9IjcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmIiBsZXR0ZXItc3BhY2luZz0iOCI+Q1A8L3RleHQ+PC9zdmc+" type="image/svg+xml">
+<title>Corniche Palace Hotel PMS v17</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display+SC:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CORNICHE PALACE PMS v17 — RESPONSIVE (PC + Laptop + Mobile)
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --navy: #1E3A5F;
+  --navy-light: #2d5089;
+  --gold: #C9963A;
+  --gold-light: #e8b84b;
+  --cream: #F8FAFC;
+  --border: #E2E8F0;
+  --text: #1E293B;
+  --muted: #64748B;
+  --card-bg: #ffffff;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.1);
+
+  /* Status colors */
+  --avl: #10B981; --avl-bg: #ECFDF5; --avl-text: #064E3B;
+  --occ: #EF4444; --occ-bg: #FEF2F2; --occ-text: #7F1D1D;
+  --cln: #F59E0B; --cln-bg: #FFFBEB; --cln-text: #78350F;
+  --mnt: #78716C; --mnt-bg: #F5F5F4; --mnt-text: #1C1917;
+  --blk: #6366F1; --blk-bg: #EEF2FF; --blk-text: #3730A3;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .fd {
+  font-family: 'Playfair Display SC', serif;
+}
+
+/* ── LOGIN SCREEN ── */
+#ls {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: linear-gradient(135deg, var(--navy) 0%, #2d4a8a 50%, #1a3a6e 100%);
+  position: relative;
+  overflow: hidden;
+}
+#ls::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 20%, rgba(201,150,58,.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.login-box {
+  background: rgba(255,255,255,.97);
+  border-radius: 20px;
+  padding: 36px 32px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 24px 80px rgba(0,0,0,.25);
+  position: relative;
+}
+.login-logo {
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  margin: 0 auto 14px;
+  box-shadow: 0 8px 24px rgba(30,58,95,.3);
+}
+.login-title { font-size: 22px; margin: 0 0 4px; text-align: center; color: var(--navy); }
+.login-sub { color: var(--muted); font-size: 12px; text-align: center; margin: 0 0 24px; letter-spacing: .5px; }
+
+/* ── HEADER ── */
+header {
+  background: var(--navy);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 12px rgba(0,0,0,.2);
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-icon {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.header-title { font-size: 16px; margin: 0; color: #fff; }
+.header-time { font-size: 11px; color: rgba(255,255,255,.55); margin: 0; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+/* ── NAVIGATION ── */
+nav#mn {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px 8px;
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+nav#mn::-webkit-scrollbar { display: none; }
+
+/* ── MAIN CONTENT ── */
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ── DAYUSE BANNER ── */
+.dayuse-banner {
+  background: linear-gradient(90deg, #EF4444, #DC2626);
+  color: #fff;
+  text-align: center;
+  padding: 5px 16px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* ── CARDS ── */
+.cd {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  border: 1px solid rgba(0,0,0,.04);
+}
+
+/* ── BADGES ── */
+.bg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ── STATUS ROOM BUTTONS ── */
+.rt {
+  min-width: 52px;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  border: none;
+  transition: transform .12s, opacity .12s;
+}
+.rt:hover { opacity: .85; transform: translateY(-1px); }
+.rt:active { transform: scale(.95); }
+.s-occ { background: var(--occ); color: #fff; }
+.s-avl { background: var(--avl); color: #fff; }
+.s-cln { background: var(--cln); color: #fff; }
+.s-mnt { background: var(--mnt); color: #fff; }
+.s-blk { background: var(--blk); color: #fff; }
+
+/* ── LEGEND DOT ── */
+.ld { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+
+/* ── BUTTONS ── */
+.bt {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+  transition: all .15s;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.bt:active { transform: scale(.97); }
+
+.bp { background: var(--navy); color: #fff; }
+.bp:hover { background: var(--navy-light); }
+.bo { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.bo:hover { background: #F1F5F9; }
+.bd { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+.bd:hover { background: #FEE2E2; }
+.bg2 { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+.bg2:hover { background: #D1FAE5; }
+
+/* ── NAV TABS ── */
+.nt {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,.6);
+  white-space: nowrap;
+  transition: all .15s;
+  font-family: inherit;
+}
+.nt:hover { background: rgba(255,255,255,.1); color: #fff; }
+.nt.a { background: rgba(255,255,255,.18); color: #fff; font-weight: 600; }
+
+/* ── SUB TABS ── */
+.sub { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.sb {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+  transition: all .15s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.sb.a { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ── INPUTS ── */
+.ip {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  font-family: inherit;
+  transition: border .2s, box-shadow .2s;
+  background: #fff;
+  color: var(--text);
+}
+.ip:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(30,58,95,.1);
+}
+.sl {
+  padding: 8px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  background: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+  outline: none;
+  transition: border .2s;
+}
+.sl:focus { border-color: var(--navy); }
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--muted);
+  letter-spacing: .3px;
+}
+
+textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  font-family: inherit;
+  resize: vertical;
+  transition: border .2s;
+  background: #fff;
+}
+textarea:focus { border-color: var(--navy); }
+
+/* ── GRID HELPERS ── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+/* ── TABLE ── */
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th {
+  background: #F1F5F9;
+  padding: 9px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+}
+.tbl td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #F1F5F9;
+  vertical-align: middle;
+}
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:hover td { background: #F8FAFC; }
+
+/* ── MODAL / OVERLAY ── */
+.ov {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,.45);
+  backdrop-filter: blur(2px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.dl {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 28px;
+  max-width: 580px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0,0,0,.2);
+  animation: fadeUp .2s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── STAT CARDS ── */
+.stat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.stat-cell {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 14px 8px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(0,0,0,.04);
+}
+.stat-num { font-size: 1.8rem; font-weight: 700; margin: 0; line-height: 1; }
+.stat-lbl { font-size: 10px; color: var(--muted); margin: 4px 0 0; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; }
+
+/* ── SYNC BADGE ── */
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s;
+  border: none;
+  font-family: inherit;
+}
+.sync-badge:hover { opacity: .85; }
+
+/* ── USER BADGE ── */
+.user-badge {
+  background: rgba(255,255,255,.12);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: rgba(255,255,255,.9);
+  font-weight: 500;
+}
+
+/* ── PRINT ── */
+@media print {
+  header, nav, .dayuse-banner, button, .nt, .sub, .sync-badge, #pwa-btn { display: none !important; }
+  .cd { box-shadow: none !important; border: 1px solid #ddd; }
+  body { background: #fff; }
+  main { padding: 0; }
+  .ov { display: none !important; }
+}
+
+/* ── HIDDEN ── */
+.hd { display: none !important; }
+
+/* ── SAFE AREA (iOS PWA) ── */
+@supports (padding-top: env(safe-area-inset-top)) {
+  header { padding-top: env(safe-area-inset-top); }
+}
+@media (display-mode: standalone) {
+  body { padding-bottom: env(safe-area-inset-bottom, 0); }
+}
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ══════════════════════════════════════════════ */
+
+/* ── TABLET (≤ 900px) ── */
+@media (max-width: 900px) {
+  .stat-grid { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .stat-num { font-size: 1.5rem; }
+  .header-title { font-size: 14px; }
+  main { padding: 14px; }
+  .header-inner { padding: 8px 14px; }
+  nav#mn { padding: 0 14px 6px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .tbl th, .tbl td { padding: 7px 10px; font-size: 12px; }
+}
+
+/* ── MOBILE (≤ 640px) ── */
+@media (max-width: 640px) {
+  body { font-size: 13px; }
+
+  /* Header compact */
+  .header-inner { padding: 8px 12px; }
+  .header-title { font-size: 13px; }
+  .header-time { display: none; }
+  .header-icon { width: 32px; height: 32px; font-size: 15px; }
+
+  /* Nav horizontal scroll */
+  nav#mn { padding: 0 12px 6px; gap: 2px; }
+  .nt { padding: 5px 10px; font-size: 12px; }
+
+  /* Main padding */
+  main { padding: 12px; }
+
+  /* Stats 2×3 on mobile */
+  .stat-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  /* Hide 4th+5th stat on very small */
+  .stat-cell:nth-child(4), .stat-cell:nth-child(5) {}
+
+  /* Room buttons smaller */
+  .rt { min-width: 46px; height: 36px; font-size: 11px; }
+
+  /* Cards */
+  .cd { padding: 13px; }
+  .dl { padding: 20px 16px; border-radius: 20px 20px 0 0; }
+  .ov { padding: 0; align-items: flex-end; }
+
+  /* Forms */
+  .g2 { grid-template-columns: 1fr; gap: 8px; }
+  .g3 { grid-template-columns: 1fr; gap: 8px; }
+  .ip, .sl { padding: 10px 12px; font-size: 14px; }
+  .bt { padding: 9px 14px; font-size: 13px; }
+
+  /* Table scroll */
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; }
+  .tbl { min-width: 480px; }
+  .tbl th, .tbl td { padding: 8px 10px; font-size: 12px; }
+
+  /* Sub tabs scrollable */
+  .sub { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .sub::-webkit-scrollbar { display: none; }
+  .sb { flex-shrink: 0; }
+
+  /* User badge hide long text */
+  .user-badge { font-size: 11px; }
+
+  /* Sync badge compact */
+  .sync-badge { font-size: 10px; padding: 3px 8px; }
+
+  /* Modal full bottom sheet */
+  .dl {
+    max-height: 95vh;
+    border-radius: 20px 20px 0 0;
+  }
+
+  /* Stat num smaller */
+  .stat-num { font-size: 1.4rem; }
+  .stat-lbl { font-size: 9px; }
+  .stat-cell { padding: 11px 4px; }
+
+  /* Section headings */
+  h2.fd[style*="22px"] { font-size: 19px !important; }
+}
+
+/* ── VERY SMALL PHONES (≤ 380px) ── */
+@media (max-width: 380px) {
+  .stat-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .rt { min-width: 40px; height: 33px; font-size: 10px; border-radius: 7px; }
+  main { padding: 10px; }
+  .cd { padding: 11px; }
+  .bt { padding: 8px 11px; font-size: 12px; }
+  .nt { padding: 4px 8px; font-size: 11px; }
+}
+
+/* ── DESKTOP ENHANCEMENTS (≥ 1024px) ── */
+@media (min-width: 1024px) {
+  .stat-grid { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .stat-num { font-size: 2rem; }
+  main { padding: 24px 28px; }
+  .header-inner { padding: 12px 28px; }
+  nav#mn { padding: 0 28px 8px; }
+  .rt { min-width: 56px; height: 40px; font-size: 13px; }
+  .dl { padding: 32px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* ── WIDESCREEN (≥ 1280px) ── */
+@media (min-width: 1280px) {
+  main { padding: 28px 40px; }
+  .header-inner { padding: 12px 40px; }
+  nav#mn { padding: 0 40px 8px; }
+}
+
+/* ── TOAST ── */
+#sync-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1E293B;
+  color: #E2E8F0;
+  padding: 9px 20px;
+  border-radius: 24px;
+  font-size: 13px;
+  z-index: 10000;
+  box-shadow: 0 4px 20px rgba(0,0,0,.3);
+  transition: opacity .4s;
+  border: 1px solid rgba(255,255,255,.1);
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+/* ── SCROLLBAR (Desktop) ── */
+@media (min-width: 641px) {
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+}
+
+/* ── ROOM GRID responsive ── */
+.room-grid-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ LOGIN SCREEN ═══ -->
+<div id="ls">
+  <div class="login-box">
+    <div class="login-logo">🏨</div>
+    <h2 class="fd login-title">Corniche Palace</h2>
+    <p class="login-sub">Hotel PMS · Sign in to continue</p>
+    <div style="margin-bottom:12px">
+      <label>Your Name</label>
+      <input id="pn" class="ip" placeholder="Enter your name" autocomplete="off">
+    </div>
+    <div style="margin-bottom:16px">
+      <label>PIN Code</label>
+      <input id="pi" type="password" maxlength="4" class="ip" style="text-align:center;font-size:22px;letter-spacing:.5em" placeholder="····" inputmode="numeric">
+    </div>
+    <div id="pe" style="color:#EF4444;font-size:12px;margin:-8px 0 10px;display:none"></div>
+    <button class="bt bp" style="width:100%;padding:11px;font-size:14px;border-radius:10px;justify-content:center" onclick="login()">
+      Sign In →
+    </button>
+    <p style="text-align:center;font-size:11px;color:var(--muted);margin:14px 0 0">
+      Corniche Palace Hotel L.L.C · Ajman, UAE
+    </p>
+  </div>
+</div>
+
+<!-- ═══ MAIN APP ═══ -->
+<div id="ma" class="hd">
+  <!-- Day Use Banner -->
+  <div class="dayuse-banner">☀️ DAY USE</div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="header-icon">🏨</div>
+        <div>
+          <h1 class="fd header-title">Corniche Palace Hotel LLC</h1>
+          <p id="ht" class="header-time"></p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="sync-badge" class="sync-badge" style="background:#FBBF24;color:#fff" onclick="manualSync()" title="Click to sync now">
+          💾 Local
+        </span>
+        <span id="rb" class="user-badge"></span>
+        <button class="nt" onclick="logout()" style="color:rgba(255,255,255,.7)">⇥ Out</button>
+      </div>
+    </div>
+    <nav id="mn" style="max-width:1400px;margin:0 auto;padding:0 20px 8px;display:flex;gap:3px;overflow-x:auto"></nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div id="vc"></div>
+  </main>
+</div>
+
+<!-- ═══ MODAL OVERLAY ═══ -->
+<div id="do" class="ov hd" onclick="if(event.target===this)cdl()">
+  <div id="db" class="dl"></div>
+</div>
+
+<!-- PWA Install Button (hidden until triggered) -->
+<button id="pwa-btn" style="display:none;position:fixed;bottom:20px;right:20px;z-index:200;background:var(--navy);color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);font-family:inherit" onclick="installPWA()">
+  📲 Install App
+</button>
+
+<script>
+// ══════════════════════════════════════════════════════════
+//  CORNICHE PALACE PMS v17 — All original logic preserved
+//  Cloud sync: JsonBlob (same URL as v16, cross-device)
+// ══════════════════════════════════════════════════════════
+
+const RI=[
+{id:1,n:"102",f:1,v:null,c:"standard",b:"queen",ft:"Balcony with Seaview"},{id:2,n:"103",f:1,v:null,c:"standard",b:"queen",ft:"Balcony with Seaview"},{id:3,n:"104",f:1,v:1,c:"standard",b:"queen",ft:"Balcony with Seaview"},
+{id:4,n:"201",f:2,v:null,c:"1br-suite",b:"queen",ft:"Ground Floor Terrace"},{id:5,n:"202",f:2,v:null,c:"standard",b:"queen",ft:"Balcony with Seaview"},{id:6,n:"203",f:2,v:2,c:"standard",b:"queen",ft:"Ground Floor Terrace"},{id:7,n:"204",f:2,v:null,c:"standard",b:"king",ft:"Window Sea View"},
+{id:8,n:"401",f:4,v:null,c:"standard",b:"queen",ft:"Balcony"},{id:9,n:"402",f:4,v:null,c:"standard",b:"queen",ft:"Window Sea View"},{id:10,n:"403",f:4,v:null,c:"standard",b:"queen",ft:"Balcony"},{id:11,n:"404",f:4,v:null,c:"standard",b:"queen",ft:"Balcony"},{id:12,n:"405",f:4,v:null,c:"standard",b:"queen",ft:"Ground Floor Terrace"},
+{id:13,n:"501",f:5,v:4,c:"standard",b:"queen",ft:"Ground Floor Terrace"},{id:14,n:"502",f:5,v:null,c:"standard",b:"queen",ft:"Balcony"},{id:15,n:"503",f:5,v:null,c:"standard",b:"queen",ft:"Window Sea View"},{id:16,n:"504",f:5,v:5,c:"standard",b:"queen",ft:"Balcony with Seaview"},{id:17,n:"505",f:5,v:null,c:"standard",b:"queen",ft:"Window Sea View"},
+{id:18,n:"601",f:6,v:null,c:"standard",b:"queen",ft:"Balcony"},{id:19,n:"602",f:6,v:6,c:"standard",b:"king",ft:"Ground Floor Terrace"},{id:20,n:"603",f:6,v:null,c:"standard",b:"king",ft:"Window Sea View"},{id:21,n:"604",f:6,v:null,c:"standard",b:"king",ft:"Balcony with Seaview"},{id:22,n:"605",f:6,v:7,c:"standard",b:"king",ft:"Window Sea View"},
+{id:23,n:"701",f:7,v:null,c:"standard",b:"queen",ft:"Balcony"},{id:24,n:"702",f:7,v:null,c:"standard",b:"queen",ft:"Ground Floor Terrace"},{id:25,n:"703",f:7,v:null,c:"standard",b:"queen",ft:"Balcony"},{id:26,n:"704",f:7,v:null,c:"standard",b:"queen",ft:"Window Sea View"},{id:27,n:"705",f:7,v:8,c:"standard",b:"queen",ft:"Balcony"},
+{id:28,n:"801",f:8,v:null,c:"standard",b:"twin",ft:"Spacious Room"},{id:29,n:"802",f:8,v:null,c:"standard",b:"king",ft:"Balcony"},{id:30,n:"803",f:8,v:9,c:"1br-suite",b:"queen",ft:"Balcony with Seaview"},
+{id:31,n:"901",f:9,v:null,c:"standard",b:"queen",ft:"Balcony"},{id:32,n:"902",f:9,v:null,c:"2br-suite",b:"queen",ft:"Spacious Room"},{id:33,n:"903",f:9,v:10,c:"standard",b:"queen",ft:"Balcony"},
+{id:34,n:"1002",f:10,v:null,c:"standard",b:"queen",ft:"Window Sea View"},{id:35,n:"1003",f:10,v:null,c:"standard",b:"queen",ft:"Balcony"},{id:36,n:"1004",f:10,v:null,c:"standard",b:"king",ft:"Balcony"},{id:37,n:"1005",f:10,v:11,c:"1br-suite",b:"queen",ft:"Window Sea View"},
+{id:38,n:"1101",f:11,v:null,c:"2br-suite",b:"queen",ft:"Window Sea View"},{id:39,n:"1102",f:11,v:null,c:"standard",b:"king",ft:"Balcony"},{id:40,n:"1103",f:11,v:null,c:"standard",b:"king",ft:"Window Sea View"},
+{id:41,n:"SPA",f:null,v:null,c:"spa",b:"king",ft:"SPA Villa"}];
+const SM={available:{l:"Vacant",cs:"s-avl",d:"#10B981"},occupied:{l:"Occupied",cs:"s-occ",d:"#EF4444"},cleaning:{l:"Dirty",cs:"s-cln",d:"#F59E0B"},maintenance:{l:"Maintenance",cs:"s-mnt",d:"#78716C"},blocked:{l:"Block Mng",cs:"s-blk",d:"#6366F1"}};
+const CL={"standard":"Standard","1br-suite":"1BR Suite","2br-suite":"2BR Suite","spa":"SPA Villa"};
+const BL={queen:"Queen",king:"King",twin:"Twin"};
+const FL=[1,2,4,5,6,7,8,9,10,11];
+let R=[],BK=[],PY=[],NA=[],cv="room-status",sub="",ur="",TD=()=>new Date().toISOString().split("T")[0],rdt=TD(),PINS={admin:localStorage.getItem("cp5_apin")||"1234",staff:localStorage.getItem("cp5_spin")||"0000"};
+let STAFF=JSON.parse(localStorage.getItem("cp5_staff")||"[]");if(!STAFF.length)STAFF=[{id:"s1",name:"Staff 1",pin:"0000"}];let uname="";
+function ld(){const a=localStorage.getItem("cp5r"),b=localStorage.getItem("cp5b"),c=localStorage.getItem("cp5p"),d=localStorage.getItem("cp5n");R=a?JSON.parse(a):RI.map(r=>({...r,s:"available"}));BK=b?JSON.parse(b):[];PY=c?JSON.parse(c):[];NA=d?JSON.parse(d):[];const e=localStorage.getItem("cp5_staff");if(e)STAFF=JSON.parse(e);}
+function sv(){localStorage.setItem("cp5r",JSON.stringify(R));localStorage.setItem("cp5b",JSON.stringify(BK));localStorage.setItem("cp5p",JSON.stringify(PY));localStorage.setItem("cp5n",JSON.stringify(NA));localStorage.setItem("cp5_staff",JSON.stringify(STAFF));}
+
+// ===== CLOUD SYNC ENGINE v3 (GitHub Gist — Forever Free, Cross-Device) =====
+// GitHub Gist Sync — Forever Free (no expiry, no limits)
+// HOW TO SETUP: Settings → Cloud Sync → Enter your GitHub Token + Gist ID
+// Get token: github.com → Settings → Developer settings → Personal access tokens → gist scope
+let GH_TOKEN = localStorage.getItem("cp_gh_token") || "";
+let GH_GIST_ID = localStorage.getItem("cp_gh_gist") || "";
+const GH_FILENAME = "corniche_pms_data.json";
+let syncStatus="local",lastSync=0,syncEnabled=true,isSyncing=false,lastSyncAttempt=0;
+let syncVersion=parseInt(localStorage.getItem("cp5_sv2")||"0");
+let remoteVersion=0,lastRemoteData=null,syncRetries=0,maxRetries=5;
+
+function smartMerge(remote){
+if(!remote||!remote.R||!remote.R.length)return false;
+let changed=false;
+remote.R.forEach(rr=>{
+const li=R.findIndex(lr=>lr.id===rr.id);
+if(li>=0&&(rr._ts||0)>(R[li]._ts||0)){R[li]={...rr};changed=true;}
+});
+(remote.BK||[]).forEach(rb=>{
+const li=BK.findIndex(lb=>lb.id===rb.id);
+if(li>=0){if((rb._ts||0)>(BK[li]._ts||0)){BK[li]={...rb};changed=true;}}
+else{BK.push(rb);changed=true;}
+});
+(remote.PY||[]).forEach(rp=>{
+const li=PY.findIndex(lp=>lp.id===rp.id);
+if(li>=0){if((rp._ts||0)>(PY[li]._ts||0)){PY[li]={...rp};changed=true;}}
+else{PY.push(rp);changed=true;}
+});
+(remote.NA||[]).forEach(rn=>{
+if(!NA.find(ln=>ln.id===rn.id)){NA.push(rn);changed=true;}
+});
+if(remote.STAFF&&(remote._staffTs||0)>(lastRemoteData?._staffTs||0)){
+STAFF=remote.STAFF;changed=true;
+}
+if(remote.PINS&&(remote._pinsTs||0)>(lastRemoteData?._pinsTs||0)){
+PINS=remote.PINS;
+localStorage.setItem("cp5_apin",PINS.admin);
+localStorage.setItem("cp5_spin",PINS.staff);
+changed=true;
+}
+return changed;
+}
+
+function addTimestamps(){
+const now=Date.now();
+R.forEach(r=>{if(!r._ts)r._ts=now;});
+BK.forEach(b=>{if(!b._ts)b._ts=now;});
+PY.forEach(p=>{if(!p._ts)p._ts=now;});
+NA.forEach(n=>{if(!n._ts)n._ts=now;});
+}
+
+async function cloudSave(){
+if(!GH_TOKEN||!GH_GIST_ID){syncStatus="local";updSyncBadge();return;}
+if(isSyncing){
+  // Force reset if stuck more than 15 seconds
+  if(Date.now()-lastSyncAttempt>15000){isSyncing=false;}
+  else return;
+}
+isSyncing=true;lastSyncAttempt=Date.now();
+syncStatus="syncing";updSyncBadge();
+addTimestamps();syncVersion++;
+localStorage.setItem("cp5_sv2",syncVersion);
+const payload={R,BK,PY,NA,PINS,STAFF,
+lastUpdated:new Date().toISOString(),
+_v:syncVersion,_by:uname||"unknown",
+_staffTs:Date.now(),_pinsTs:Date.now()};
+try{
+const res=await fetch("https://api.github.com/gists/"+GH_GIST_ID,{
+method:"PATCH",
+headers:{"Authorization":"Bearer "+GH_TOKEN,"Content-Type":"application/json","Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},
+body:JSON.stringify({files:{[GH_FILENAME]:{content:JSON.stringify(payload)}}})
+});
+if(res.ok){syncStatus="synced";lastSync=Date.now();syncRetries=0;showSyncToast("☁️ Synced to GitHub");}
+else if(res.status===401){syncStatus="error";showSyncToast("❌ GitHub Token expired — update in Settings");}
+else if(res.status===404){syncStatus="error";showSyncToast("❌ Gist not found — check Settings");}
+else{throw new Error("HTTP "+res.status);}
+}catch(e){
+syncStatus="error";syncRetries++;
+if(syncRetries<=maxRetries&&!e.message.includes("401")&&!e.message.includes("404")){
+  const delay=Math.min(2000*syncRetries,15000);
+  setTimeout(()=>{isSyncing=false;cloudSave();},delay);
+}
+}
+isSyncing=false;updSyncBadge();
+}
+
+async function cloudLoad(){
+if(!GH_TOKEN||!GH_GIST_ID)return false;
+if(isSyncing)return false;
+try{
+const res=await fetch("https://api.github.com/gists/"+GH_GIST_ID,{
+method:"GET",
+headers:{"Authorization":"Bearer "+GH_TOKEN,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Cache-Control":"no-cache"}
+});
+if(!res.ok)throw new Error("HTTP "+res.status);
+const gist=await res.json();
+const fileContent=gist.files&&gist.files[GH_FILENAME]&&gist.files[GH_FILENAME].content;
+if(!fileContent)return false;
+const j=JSON.parse(fileContent);
+if(!j||!j.R||!j.R.length)return false;
+if((j._v||0)>remoteVersion){
+remoteVersion=j._v||0;
+const changed=smartMerge(j);
+if(changed){lastRemoteData=j;origSv();rn();showSyncToast("📡 Updated from GitHub ("+(j._by||"?")+")");
+}
+syncStatus="synced";lastSync=Date.now();updSyncBadge();
+return true;
+}else if(!j._v){
+R=j.R;BK=j.BK||[];PY=j.PY||[];NA=j.NA||[];
+if(j.STAFF&&j.STAFF.length)STAFF=j.STAFF;
+if(j.PINS){PINS=j.PINS;localStorage.setItem("cp5_apin",PINS.admin);localStorage.setItem("cp5_spin",PINS.staff);}
+origSv();rn();
+syncStatus="synced";lastSync=Date.now();updSyncBadge();
+return true;
+}
+syncStatus="synced";lastSync=Date.now();updSyncBadge();
+}catch(e){
+syncStatus="offline";updSyncBadge();
+}
+return false;
+}
+
+async function manualSync(){
+isSyncing=false;syncRetries=0;lastSyncAttempt=0;
+showSyncToast("⏳ Syncing...");
+await cloudSave();
+await cloudLoad();
+showSyncToast("✅ Sync complete!");
+}
+
+function showSyncToast(msg){
+let t=document.getElementById("sync-toast");
+if(!t){
+t=document.createElement("div");t.id="sync-toast";
+document.body.appendChild(t);
+}
+t.textContent=msg;t.style.opacity="1";
+clearTimeout(t._tid);
+t._tid=setTimeout(()=>{t.style.opacity="0";},2800);
+}
+
+function updSyncBadge(){
+const el=document.getElementById("sync-badge");if(!el)return;
+const cfg={
+synced:{bg:"#10B981",label:"☁️ Synced"},
+syncing:{bg:"#2563EB",label:"⏳ Syncing"},
+error:{bg:"#F59E0B",label:"⚠️ Retry"},
+offline:{bg:"#94A3B8",label:"📴 Offline"},
+local:{bg:"#FBBF24",label:"💾 Local"}
+};
+const c=cfg[syncStatus]||cfg.local;
+el.style.background=c.bg;
+el.style.color="#fff";
+el.textContent=c.label;
+const el2=document.getElementById("sync-status2");
+if(el2){
+const t=lastSync?new Date(lastSync).toLocaleTimeString():"never";
+el2.textContent=syncStatus==="synced"?"✅ Cloud synced ("+t+")":syncStatus==="syncing"?"⏳ Syncing now...":syncStatus==="offline"?"📴 Offline — will retry":"⚠️ Sync error — retrying";
+}
+}
+
+const origSv=sv;
+sv=function(){
+const now=Date.now();
+R.forEach(r=>{r._ts=now;});
+BK.forEach(b=>{if(!b._ts||now-b._ts>500)b._ts=now;});
+PY.forEach(p=>{if(!p._ts)p._ts=now;});
+NA.forEach(n=>{if(!n._ts)n._ts=now;});
+origSv();
+if(syncEnabled)cloudSave();
+};
+
+setInterval(()=>{
+if(syncEnabled&&document.visibilityState==="visible"&&syncStatus!=="syncing")cloudLoad();
+},10000);
+
+document.addEventListener("visibilitychange",()=>{
+if(document.visibilityState==="visible"&&syncEnabled)cloudLoad();
+});
+
+async function initSync(){
+syncStatus="syncing";updSyncBadge();
+const ok=await cloudLoad();
+if(!ok){
+if(R.length){await cloudSave();showSyncToast("☁️ Initial sync complete!");}
+else{syncStatus="local";updSyncBadge();}
+}
+}
+setTimeout(()=>{initSync();},1200);
+
+// ===== AUTH =====
+function login(){
+const p=$("pi").value,n=$("pn")?$("pn").value.trim():"";
+if(!n){$("pe").textContent="Enter your name";$("pe").style.display="block";return;}
+if(p===PINS.admin){ur="admin";uname=n;}
+else{
+const sf=STAFF.find(s=>s.name.toLowerCase()===n.toLowerCase()&&s.pin===p);
+if(sf){ur="staff";uname=sf.name;}
+else{$("pe").textContent="Invalid name or PIN";$("pe").style.display="block";$("pi").value="";return;}
+}
+$("pi").value="";$("pn").value="";
+$("ls").classList.add("hd");$("ma").classList.remove("hd");
+$("rb").innerHTML=uname+' <span style="font-size:10px;opacity:.6">('+ur+')</span>';
+ut();bm();go("room-status");
+}
+function logout(){$("ma").classList.add("hd");$("ls").classList.remove("hd");$("pe").style.display="none";ur="";uname="";}
+$("pi").onkeydown=e=>{if(e.key==="Enter")login();};
+$("pi").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"");$("pe").style.display="none";};
+if($("pn")){$("pn").onkeydown=e=>{if(e.key==="Enter")$("pi").focus();};$("pn").oninput=()=>{$("pe").style.display="none";};}
+
+// ===== CORE HELPERS =====
+function $(id){return document.getElementById(id);}
+function ut(){const n=new Date();$("ht").textContent=n.toLocaleDateString("en-GB",{weekday:"short",day:"2-digit",month:"short",year:"numeric"})+" "+n.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"});}
+setInterval(ut,60000);
+
+const MENU=[
+{id:"room-status",icon:"📊",label:"Room Status"},
+{id:"front-desk",icon:"🏨",label:"Front Desk"},
+{id:"cashier",icon:"💰",label:"Cashier"},
+{id:"reports",icon:"📋",label:"Reports"},
+{id:"bookings",icon:"📅",label:"Bookings"},
+{id:"settings",icon:"⚙️",label:"Settings"}];
+
+function bm(){$("mn").innerHTML=MENU.map(m=>`<button class="nt${cv===m.id?" a":""}" onclick="go('${m.id}')">${m.icon} ${m.label}</button>`).join("");}
+function go(v){cv=v;sub="";rdt=TD();bm();rn();}
+function gs(){return{av:R.filter(r=>r.s==="available").length,oc:R.filter(r=>r.s==="occupied").length,cl:R.filter(r=>r.s==="cleaning").length,mt:R.filter(r=>r.s==="maintenance").length,bk:R.filter(r=>r.s==="blocked").length,tt:R.length,di:BK.filter(b=>b.ci===rdt&&(b.st==="confirmed"||b.st==="pre-arrival")).length,do2:BK.filter(b=>b.co===TD()&&b.st==="checked-in").length};}
+function occ(){return R.filter(r=>r.s==="occupied");}
+
+function rn(){
+const s=gs(),el=$("vc");
+if(cv==="room-status") rRS(s,el);
+else if(cv==="front-desk") rFD(el);
+else if(cv==="cashier") rCA(el);
+else if(cv==="reports") rRP(el);
+else if(cv==="bookings") rBK(el);
+else if(cv==="settings") rST(el);
+}
+
+// ===== ROOM STATUS =====
+function datePicker(label){return`<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap"><label style="margin:0;white-space:nowrap">${label||"Report Date"}:</label><input type="date" class="ip" style="width:auto;min-width:160px" value="${rdt}" onchange="rdt=this.value;rn()"><button class="bt bo" style="font-size:11px;padding:4px 10px" onclick="rdt=TD();rn()">Today</button></div>`;}
+
+function rRS(s,el){
+let ti=R.map(r=>{const st=SM[r.s];return`<button class="rt ${st.cs}" title="${r.n}${r.gn?" — "+r.gn:""}" onclick="oa(${r.id})">${r.n}</button>`;}).join(" ");
+let lg=Object.entries(SM).map(([k,v])=>`<span style="display:inline-flex;align-items:center;gap:5px;margin-right:12px;font-size:12px;margin-bottom:4px"><span class="ld" style="background:${v.d}"></span><b>${R.filter(r=>r.s===k).length}</b> ${v.l}</span>`).join("");
+el.innerHTML=`
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px">
+  <div>
+    <h2 class="fd" style="font-size:22px;margin:0">Room Status</h2>
+    <p style="color:var(--muted);font-size:12px;margin:3px 0 0">${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</p>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <span class="bg" style="background:#F1F5F9;padding:5px 12px;font-size:12px">📥 ${s.di} Due In</span>
+    <span class="bg" style="background:#F1F5F9;padding:5px 12px;font-size:12px">📤 ${s.do2} Due Out</span>
+    ${ur==="admin"?`<button class="bt bp" style="font-size:12px;padding:6px 14px" onclick="onb()">+ New Booking</button>`:""}
+  </div>
+</div>
+<div class="cd" style="margin-bottom:12px;padding:12px 14px">
+  <div style="display:flex;flex-wrap:wrap;gap:2px 0">${lg}</div>
+</div>
+<div class="cd" style="margin-bottom:14px">
+  <div style="display:flex;flex-wrap:wrap;gap:6px">${ti}</div>
+</div>
+<div class="stat-grid">
+  <div class="stat-cell"><p class="stat-num" style="color:var(--avl)">${s.av}</p><p class="stat-lbl">Vacant</p></div>
+  <div class="stat-cell"><p class="stat-num" style="color:var(--occ)">${s.oc}</p><p class="stat-lbl">Occupied</p></div>
+  <div class="stat-cell"><p class="stat-num" style="color:var(--cln)">${s.cl}</p><p class="stat-lbl">Dirty</p></div>
+  <div class="stat-cell"><p class="stat-num" style="color:var(--mnt)">${s.mt}</p><p class="stat-lbl">Maint.</p></div>
+  <div class="stat-cell"><p class="stat-num" style="color:var(--blk)">${s.bk}</p><p class="stat-lbl">Blocked</p></div>
+</div>`;
+}
+
+// ===== FRONT DESK =====
+function rFD(el){
+const tabs=["In-House","Register Card","Amendment","Room Change"];
+if(!sub)sub="In-House";
+let tb=tabs.map(t=>`<button class="sb${sub===t?" a":""}" onclick="sub='${t}';rn()">${t}</button>`).join("");
+let c="";
+if(sub==="In-House") c=rIH();
+else if(sub==="Register Card") c=rRC();
+else if(sub==="Amendment") c=rAM();
+else if(sub==="Room Change") c=rRCH();
+el.innerHTML=`<h2 class="fd" style="font-size:22px;margin:0 0 14px">Front Desk</h2>${datePicker("Date")}<div class="sub">${tb}</div>${c}`;
+}
+
+function rIH(){
+const oc=occ();
+if(!oc.length) return`<div class="cd" style="text-align:center;padding:48px;color:var(--muted)">No in-house guests</div>`;
+return`<div class="cd" style="padding:0;overflow-x:auto"><table class="tbl"><thead><tr><th>Room</th><th>Guest</th><th>Phone</th><th>Check-in</th><th>Check-out</th><th>Rate</th><th>Balance</th><th>By</th>${ur==="admin"?"<th>Actions</th>":""}</tr></thead><tbody>${oc.map(r=>{
+const bal=calcBal(r);
+return`<tr><td><b>${r.n}</b></td><td>${r.gn}</td><td>${r.ph||"-"}</td><td>${r.cin}</td><td>${r.cot}</td><td>AED ${r.rate||0}</td><td style="color:${bal>0?"#EF4444":"#10B981"};font-weight:600">AED ${bal.toFixed(2)}</td><td>${r.by||"-"}</td>${ur==="admin"?`<td style="white-space:nowrap"><button class="bt bo" style="font-size:10px;padding:3px 8px;margin-right:4px" onclick="showAM(${r.id})">Edit</button><button class="bt bd" style="font-size:10px;padding:3px 8px" onclick="dco(${r.id})">Out</button></td>`:""}</tr>`;}).join("")}</tbody></table></div>`;
+}
+
+function calcBal(r){
+const charges=PY.filter(p=>p.rn===r.n&&p.gn===r.gn&&p.tp==="charge").reduce((a,p)=>a+p.am,0);
+const payments=PY.filter(p=>p.rn===r.n&&p.gn===r.gn&&p.tp==="payment").reduce((a,p)=>a+p.am,0);
+return charges-payments;
+}
+
+function rRC(){
+const oc=occ();
+if(!oc.length)return`<div class="cd" style="text-align:center;padding:48px;color:var(--muted)">No in-house guests to show register cards for</div>`;
+return`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">${oc.map(r=>`
+<div class="cd" style="border-left:4px solid var(--occ)">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+    <div><b style="font-size:16px">Room ${r.n}</b><br><span style="font-size:11px;color:var(--muted)">${CL[r.c]} · ${BL[r.b]}</span></div>
+    <span class="bg" style="background:var(--occ-bg);color:var(--occ-text)">Occupied</span>
+  </div>
+  <p style="margin:0 0 4px;font-size:13px"><b>👤</b> ${r.gn}</p>
+  <p style="margin:0 0 4px;font-size:13px"><b>📞</b> ${r.ph||"-"}</p>
+  <p style="margin:0 0 4px;font-size:13px"><b>🆔</b> ${r.idn||"-"}</p>
+  <p style="margin:0 0 4px;font-size:13px"><b>📅</b> ${r.cin} → ${r.cot}</p>
+  <p style="margin:0 0 8px;font-size:13px"><b>💵</b> AED ${r.rate||0}/night</p>
+  ${r.idimg?`<img src="${r.idimg}" style="max-width:100%;border-radius:6px;margin-bottom:8px;max-height:80px;object-fit:cover;cursor:pointer" onclick="viewIdImg('${r.idimg}')">`:""}
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button class="bt bo" style="font-size:11px;padding:4px 10px" onclick="showFolio('${r.n}','${r.gn}',null)">🧾 Folio</button>
+    ${ur==="admin"?`<button class="bt bd" style="font-size:11px;padding:4px 10px" onclick="dco(${r.id})">⇥ Check Out</button>`:""}
+  </div>
+</div>`).join("")}</div>`;
+}
+
+function rAM(){return rSAM();}
+function rSAM(){
+const oc=occ();
+if(!oc.length)return`<div class="cd" style="text-align:center;padding:48px;color:var(--muted)">No in-house guests</div>`;
+return`<div class="cd" style="padding:0;overflow-x:auto"><table class="tbl"><thead><tr><th>Room</th><th>Guest</th><th>Rate</th><th>Check-out</th><th>Actions</th></tr></thead><tbody>${oc.map(r=>`<tr><td><b>${r.n}</b></td><td>${r.gn}</td><td>AED ${r.rate||0}</td><td>${r.cot}</td><td><button class="bt bo" style="font-size:11px;padding:4px 10px" onclick="showAM(${r.id})">✏️ Amend</button></td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function showAM(id){
+const r=R.find(x=>x.id===id);
+$("db").innerHTML=`<h3 class="fd" style="margin:0 0 16px">Amend — Room ${r.n}</h3>
+<div class="g2" style="margin-bottom:12px"><div><label>Guest Name</label><input id="am-gn" class="ip" value="${r.gn}"></div><div><label>Phone</label><input id="am-ph" class="ip" value="${r.ph||""}"></div></div>
+<div class="g2" style="margin-bottom:12px"><div><label>Check-out Date</label><input id="am-co" class="ip" type="date" value="${r.cot}"></div><div><label>Rate (AED/night)</label><input id="am-rt" class="ip" type="number" value="${r.rate||0}"></div></div>
+<label>ID / Passport No</label><input id="am-id" class="ip" value="${r.idn||""}" style="margin-bottom:8px">
+<label>📷 Upload New ID Photo</label>
+<input type="file" accept="image/*" capture="environment" class="ip" style="padding:4px;margin-bottom:8px" onchange="prevIdImgAM(this)">
+<img id="am-idimg-prev" src="${r.idimg||""}" style="max-height:100px;border-radius:6px;margin-bottom:8px;${r.idimg?"":"display:none"}">
+<label>Notes</label><textarea id="am-nt" rows="2">${r.nt2||""}</textarea>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+  <button class="bt bo" onclick="cdl()">Cancel</button>
+  <button class="bt bp" onclick="doAM(${r.id})">Save Changes</button>
+</div>`;
+$("do").classList.remove("hd");
+}
+function doAM(id){
+const r=R.find(x=>x.id===id);
+const nm=$("am-gn").value.trim();
+if(!nm)return alert("Guest name required");
+const prev=document.getElementById("am-idimg-prev");
+const newImg=(prev&&prev.src&&prev.src.startsWith("data:"))?prev.src:(r.idimg||"");
+const bk=BK.find(x=>x.rn===r.n&&x.st==="checked-in");
+if(bk){bk.gn=nm;bk.ph=$("am-ph").value.trim();bk.co=$("am-co").value;bk.rate=parseFloat($("am-rt").value)||r.rate;bk._ts=Date.now();}
+r.gn=nm;r.ph=$("am-ph").value.trim();r.cot=$("am-co").value;r.rate=parseFloat($("am-rt").value)||r.rate;r.idn=$("am-id").value.trim();r.nt2=$("am-nt").value.trim();r.idimg=newImg;r._ts=Date.now();
+sv();cdl();rn();
+}
+
+function rRCH(){
+const oc=occ();
+if(!oc.length)return`<div class="cd" style="text-align:center;padding:48px;color:var(--muted)">No in-house guests</div>`;
+const av=R.filter(r=>r.s==="available");
+return`<div class="cd"><h3 style="margin:0 0 10px">Room Change</h3>
+<div class="g2" style="margin-bottom:8px"><div><label>Current Room (Occupied)</label><select id="rch-from" class="sl">${oc.map(r=>`<option value="${r.id}">Room ${r.n} — ${r.gn}</option>`).join("")}</select></div><div><label>New Room (Vacant)</label><select id="rch-to" class="sl"><option value="">Select room</option>${av.map(r=>`<option value="${r.id}">Room ${r.n} — ${CL[r.c]}</option>`).join("")}</select></div></div>
+<button class="bt bp" onclick="doRCH()">Confirm Room Change</button>
+</div>`;
+}
+function doRCH(){
+const fromId=parseInt($("rch-from").value),toId=parseInt($("rch-to").value);
+if(!fromId||!toId)return alert("Select both rooms");
+const from=R.find(x=>x.id===fromId),to=R.find(x=>x.id===toId);
+if(!from||from.s!=="occupied")return alert("Source room is not occupied");
+if(!to||to.s!=="available")return alert("Target room is not available");
+const bk=BK.find(x=>x.rn===from.n&&x.st==="checked-in");
+to.s="occupied";to.gn=from.gn;to.ph=from.ph;to.em=from.em;to.cin=from.cin;to.cot=from.cot;to.rate=from.rate;to.nt2=from.nt2;to.idn=from.idn;to.idimg=from.idimg;to.by=from.by;to._ts=Date.now();
+if(bk){bk.rn=to.n;bk._ts=Date.now();}
+PY.forEach(p=>{if(p.rn===from.n&&p.gn===from.gn)p.rn=to.n;});
+from.s="cleaning";from.gn=undefined;from.ph=undefined;from.em=undefined;from.cin=undefined;from.cot=undefined;from.rate=undefined;from.nt2=undefined;from.idn=undefined;from.idimg=undefined;from.by=undefined;from._ts=Date.now();
+sv();rn();alert("Room changed: "+from.n+" → "+to.n);
+}
+
+// ===== CASHIER =====
+function rCA(el){
+const tabs=["Post Payment","Post Charge","Transactions","Summary"];
+if(!sub)sub="Post Payment";
+let tb=tabs.map(t=>`<button class="sb${sub===t?" a":""}" onclick="sub='${t}';rn()">${t}</button>`).join("");
+let c="";
+if(sub==="Post Payment") c=rPP();
+else if(sub==="Post Charge") c=rPC();
+else if(sub==="Transactions") c=rTX();
+else c=rCS();
+el.innerHTML=`<h2 class="fd" style="font-size:22px;margin:0 0 14px">Cashier</h2><div class="sub">${tb}</div>${c}`;
+}
+function rPP(){
+const oc=occ();
+return`<div class="cd" style="max-width:520px"><h3 style="margin:0 0 14px">Post Payment</h3>
+<div class="g2" style="margin-bottom:10px"><div><label>Room *</label><select id="pp-rn" class="sl" onchange="ppFill()"><option value="">Select room</option>${oc.map(r=>`<option value="${r.id}">${r.n} — ${r.gn}</option>`).join("")}</select></div><div><label>Guest</label><input id="pp-gn" class="ip" placeholder="Auto-filled" readonly></div></div>
+<div class="g2" style="margin-bottom:10px"><div><label>Amount (AED) *</label><input id="pp-am" class="ip" type="number" min="0" placeholder="0.00"></div><div><label>Method *</label><select id="pp-mt" class="sl"><option value="cash">💵 Cash</option><option value="card">💳 Credit Card</option><option value="bank">🏦 Bank Transfer</option></select></div></div>
+<div id="pp-card-row" class="hd" style="margin-bottom:10px"><label>Last 4 Digits (Card)</label><input id="pp-c4" class="ip" maxlength="4" inputmode="numeric" placeholder="XXXX"></div>
+<div style="margin-bottom:10px"><label>Description / Narration</label><input id="pp-ds" class="ip" placeholder="e.g. Room payment"></div>
+<button class="bt bp" onclick="doPP()">✅ Post Payment</button>
+</div>`;
+setTimeout(()=>{const s=$("pp-mt");if(s)s.onchange=()=>{const c=document.getElementById("pp-card-row");if(c)c.classList.toggle("hd",s.value!=="card");};},10);
+}
+function ppFill(){
+const rid=parseInt($("pp-rn").value);
+const r=R.find(x=>x.id===rid);
+if(r&&$("pp-gn"))$("pp-gn").value=r.gn||"";
+}
+function doPP(){
+const rid=parseInt($("pp-rn").value),am=parseFloat($("pp-am").value),mt=$("pp-mt").value,ds=$("pp-ds").value.trim();
+const r=R.find(x=>x.id===rid);
+if(!r||!am||am<=0)return alert("Select room and enter valid amount");
+const td=TD(),now=new Date();
+const py={id:crypto.randomUUID(),rn:r.n,gn:r.gn,tp:"payment",mt,am,ds:ds||"Room payment",c4:mt==="card"?($("pp-c4")?$("pp-c4").value:""):"",dt:td,tm:now.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"}),by:uname,_ts:Date.now()};
+PY.unshift(py);sv();
+showReceipt(py,r);
+rn();
+}
+function rPC(){
+const oc=occ();
+const cats=["Room Charge","Restaurant","Laundry","Mini Bar","Telephone","Transport","Other"];
+return`<div class="cd" style="max-width:520px"><h3 style="margin:0 0 14px">Post Charge</h3>
+<div class="g2" style="margin-bottom:10px"><div><label>Room *</label><select id="pc-rn" class="sl" onchange="pcFill()"><option value="">Select room</option>${oc.map(r=>`<option value="${r.id}">${r.n} — ${r.gn}</option>`).join("")}</select></div><div><label>Guest</label><input id="pc-gn" class="ip" placeholder="Auto-filled" readonly></div></div>
+<div class="g2" style="margin-bottom:10px"><div><label>Amount (AED) *</label><input id="pc-am" class="ip" type="number" min="0" placeholder="0.00"></div><div><label>Category *</label><select id="pc-cat" class="sl"><option value="">Select</option>${cats.map(c=>`<option value="${c}">${c}</option>`).join("")}</select></div></div>
+<div style="margin-bottom:10px"><label>Description</label><input id="pc-ds" class="ip" placeholder="Details..."></div>
+<button class="bt bd" onclick="doPC()">+ Post Charge</button>
+</div>`;
+}
+function pcFill(){
+const rid=parseInt($("pc-rn").value);
+const r=R.find(x=>x.id===rid);
+if(r&&$("pc-gn"))$("pc-gn").value=r.gn||"";
+}
+function doPC(){
+const rid=parseInt($("pc-rn").value),am=parseFloat($("pc-am").value),cat=$("pc-cat").value,ds=$("pc-ds").value.trim();
+const r=R.find(x=>x.id===rid);
+if(!r||!am||am<=0||!cat)return alert("Fill all required fields");
+const td=TD(),now=new Date();
+PY.unshift({id:crypto.randomUUID(),rn:r.n,gn:r.gn,tp:"charge",mt:"system",am,cat,ds:ds||cat,dt:td,tm:now.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"}),by:uname,_ts:Date.now()});
+sv();rn();alert("Charge posted: AED "+am.toFixed(2));
+}
+function rTX(){
+const dayPY=PY.filter(p=>p.dt===rdt).sort((a,b)=>b._ts-a._ts);
+return datePicker("Date")+`<div class="cd" style="padding:0;overflow-x:auto"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 14px 0"><h3 style="margin:0">Transactions</h3><div style="display:flex;gap:6px"><button class="bt bo" style="font-size:11px;padding:4px 10px" onclick="exCR()">📥 Excel</button><button class="bt bo" style="font-size:11px;padding:4px 10px" onclick="window.print()">🖨️ Print</button></div></div>
+<p style="color:var(--muted);font-size:12px;padding:4px 14px 10px">${dayPY.length} transactions · ${rdt}</p>
+${dayPY.length?`<table class="tbl"><thead><tr><th>Time</th><th>Room</th><th>Guest</th><th>Type</th><th>Method</th><th>Description</th><th style="text-align:right">Amount</th><th>By</th>${ur==="admin"?"<th>Actions</th>":""}</tr></thead><tbody>${dayPY.map((p,i)=>{const gi=PY.indexOf(p);return`<tr><td>${p.tm}</td><td>${p.rn}</td><td>${p.gn}</td><td><span class="bg" style="background:${p.tp==="payment"?"#ECFDF5":"#FEF2F2"};color:${p.tp==="payment"?"#059669":"#DC2626"}">${p.tp}</span></td><td>${p.mt}</td><td>${p.ds||p.cat||"-"}</td><td style="text-align:right;font-weight:600;color:${p.tp==="payment"?"#059669":"#DC2626"}">AED ${p.am.toFixed(2)}</td><td>${p.by||"-"}</td>${ur==="admin"?`<td style="white-space:nowrap"><button class="bt bo" style="font-size:10px;padding:2px 7px;margin-right:3px" onclick="reprintReceipt(${gi})">🧾</button><button class="bt bo" style="font-size:10px;padding:2px 7px;margin-right:3px" onclick="editPY(${gi})">✏️</button><button class="bt bd" style="font-size:10px;padding:2px 7px" onclick="delPY(${gi})">🗑</button></td>`:""}</tr>`;}).join("")}</tbody></table>`:`<p style="text-align:center;color:var(--muted);padding:40px">No transactions on ${rdt}</p>`}</div>`;
+}
+function rCS(){
+const all=PY;
+const dates=[...new Set(all.map(p=>p.dt))].sort().reverse();
+const totalCash=all.filter(p=>p.tp==="payment"&&p.mt==="cash").reduce((a,p)=>a+p.am,0);
+const totalCard=all.filter(p=>p.tp==="payment"&&p.mt==="card").reduce((a,p)=>a+p.am,0);
+const totalBank=all.filter(p=>p.tp==="payment"&&p.mt==="bank").reduce((a,p)=>a+p.am,0);
+const totalChg=all.filter(p=>p.tp==="charge").reduce((a,p)=>a+p.am,0);
+const totalPay=totalCash+totalCard+totalBank;
+return`<div class="cd"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px"><h3 style="margin:0">Cashier Summary</h3><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="bt bo" style="font-size:11px;padding:4px 10px" onclick="exCS()">📥 Excel</button>${ur==="admin"?`<button class="bt bd" style="font-size:11px;padding:4px 10px" onclick="clearReportData()">🗑️ Clear Report Data</button>`:""}</div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:16px">
+<div style="background:var(--avl-bg);padding:12px;border-radius:8px;text-align:center"><p style="font-size:1.2rem;font-weight:700;color:var(--avl);margin:0;font-family:'Playfair Display SC',serif">AED ${totalCash.toFixed(2)}</p><p style="font-size:10px;color:var(--avl-text);margin:4px 0 0;font-weight:600">TOTAL CASH</p></div>
+<div style="background:#EFF6FF;padding:12px;border-radius:8px;text-align:center"><p style="font-size:1.2rem;font-weight:700;color:#2563EB;margin:0;font-family:'Playfair Display SC',serif">AED ${totalCard.toFixed(2)}</p><p style="font-size:10px;color:#1E3A8A;margin:4px 0 0;font-weight:600">TOTAL CARD</p></div>
+<div style="background:#F5F3FF;padding:12px;border-radius:8px;text-align:center"><p style="font-size:1.2rem;font-weight:700;color:#7C3AED;margin:0;font-family:'Playfair Display SC',serif">AED ${totalBank.toFixed(2)}</p><p style="font-size:10px;color:#4C1D95;margin:4px 0 0;font-weight:600">TOTAL BANK</p></div>
+<div style="background:var(--occ-bg);padding:12px;border-radius:8px;text-align:center"><p style="font-size:1.2rem;font-weight:700;color:var(--occ);margin:0;font-family:'Playfair Display SC',serif">AED ${totalChg.toFixed(2)}</p><p style="font-size:10px;color:var(--occ-text);margin:4px 0 0;font-weight:600">TOTAL CHARGES</p></div>
+<div style="background:var(--avl-bg);padding:12px;border-radius:8px;text-align:center;border:2px solid var(--avl)"><p style="font-size:1.2rem;font-weight:700;color:#059669;margin:0;font-family:'Playfair Display SC',serif">AED ${totalPay.toFixed(2)}</p><p style="font-size:10px;color:var(--avl-text);margin:4px 0 0;font-weight:600">NET COLLECTED</p></div>
+</div>
+${dates.length?`<h4 style="margin:0 0 10px;font-size:12px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase">Daily Breakdown</h4><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Date</th><th style="text-align:right">Cash</th><th style="text-align:right">Card</th><th style="text-align:right">Bank</th><th style="text-align:right">Charges</th><th style="text-align:right">Net Received</th><th>Txns</th></tr></thead><tbody>${dates.map(d=>{
+const dp=all.filter(p=>p.dt===d);
+const dc=dp.filter(p=>p.tp==="payment"&&p.mt==="cash").reduce((a,p)=>a+p.am,0);
+const dd=dp.filter(p=>p.tp==="payment"&&p.mt==="card").reduce((a,p)=>a+p.am,0);
+const db=dp.filter(p=>p.tp==="payment"&&p.mt==="bank").reduce((a,p)=>a+p.am,0);
+const dch=dp.filter(p=>p.tp==="charge").reduce((a,p)=>a+p.am,0);
+return`<tr><td><b>${d}</b></td><td style="text-align:right">AED ${dc.toFixed(2)}</td><td style="text-align:right">AED ${dd.toFixed(2)}</td><td style="text-align:right">AED ${db.toFixed(2)}</td><td style="text-align:right;color:var(--occ)">AED ${dch.toFixed(2)}</td><td style="text-align:right;font-weight:700;color:#059669">AED ${(dc+dd+db).toFixed(2)}</td><td>${dp.length}</td></tr>`;}).join("")}
+<tr style="background:#F1F5F9;font-weight:700"><td>GRAND TOTAL</td><td style="text-align:right">AED ${totalCash.toFixed(2)}</td><td style="text-align:right">AED ${totalCard.toFixed(2)}</td><td style="text-align:right">AED ${totalBank.toFixed(2)}</td><td style="text-align:right;color:var(--occ)">AED ${totalChg.toFixed(2)}</td><td style="text-align:right;color:#059669">AED ${totalPay.toFixed(2)}</td><td>${all.length}</td></tr>
+</tbody></table></div>`:`<p style="text-align:center;color:var(--muted);padding:20px">No transactions recorded</p>`}
+</div>`;
+}
+
+// ===== REPORTS =====
+// Date range state for reports
+let rdtFrom=TD(),rdtTo=TD();
+
+function dateRangePicker(label){
+return`<div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+<span style="font-size:12px;font-weight:700;color:var(--navy);white-space:nowrap">📅 ${label||"Date Range"}:</span>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+  <label style="margin:0;font-size:11px;font-weight:600;color:var(--muted)">From</label>
+  <input type="date" class="ip" style="width:auto;min-width:140px;font-size:13px" value="${rdtFrom}" onchange="rdtFrom=this.value;if(rdtTo<rdtFrom)rdtTo=rdtFrom;rn()">
+  <label style="margin:0;font-size:11px;font-weight:600;color:var(--muted)">To</label>
+  <input type="date" class="ip" style="width:auto;min-width:140px;font-size:13px" value="${rdtTo}" onchange="rdtTo=this.value;if(rdtFrom>rdtTo)rdtFrom=rdtTo;rn()">
+</div>
+<div style="display:flex;gap:5px;flex-wrap:wrap">
+  <button class="bt bo" style="font-size:11px;padding:4px 10px" onclick="rdtFrom=TD();rdtTo=TD();rn()">Today</button>
+  <button class="bt bo" style="font-size:11px;padding:4px 10px" onclick="const d=new Date();d.setDate(d.getDate()-6);rdtFrom=d.toISOString().split('T')[0];rdtTo=TD();rn()">7 Days</button>
+  <button class="bt bo" style="font-size:11px;padding:4px 10px" onclick="const d=new Date();d.setDate(1);rdtFrom=d.toISOString().split('T')[0];rdtTo=TD();rn()">This Month</button>
+</div>
+</div>`;
+}
+
+function rRP(el){
+const tabs=["In-House","Arrivals","Departures","Extended Guest","Night Audit"];
+if(!sub)sub="In-House";
+let tb=tabs.map(t=>`<button class="sb${sub===t?" a":""}" onclick="sub='${t}';rn()">${t}</button>`).join("");
+
+// Quick Arrivals shortcut button (today's arrivals count badge)
+const todayArr=BK.filter(b=>b.ci===TD()&&(b.st==="confirmed"||b.st==="pre-arrival")).length;
+const arrBadge=`<button class="bt" style="background:linear-gradient(135deg,#10B981,#059669);color:#fff;font-size:12px;padding:6px 14px;border-radius:20px;margin-left:auto" onclick="sub='Arrivals';rdtFrom=TD();rdtTo=TD();rn()">🛬 Arrivals Today <span style="background:rgba(255,255,255,.3);border-radius:10px;padding:1px 7px;margin-left:4px;font-weight:700">${todayArr}</span></button>`;
+
+let c="";
+if(sub==="In-House") c=rIHR();
+else if(sub==="Arrivals") c=rTA();
+else if(sub==="Departures") c=rTD();
+else if(sub==="Extended Guest") c=rEG();
+else c=rNA();
+el.innerHTML=`
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px">
+  <h2 class="fd" style="font-size:22px;margin:0">Reports</h2>
+  ${arrBadge}
+</div>
+<div class="sub">${tb}</div>${c}`;
+}
+
+function rIHR(){
+const oc=occ().filter(r=>{
+  // In-house: checked-in guests whose check-in falls within range OR currently occupying during range
+  return (!rdtFrom||!rdtTo)||(r.cin<=rdtTo&&(r.cot>=rdtFrom||!r.cot));
+});
+return dateRangePicker('In-House Date Range')+`<div class="cd"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="margin:0">In-House Report</h3><div style="display:flex;gap:6px"><button class="bt bo" onclick="exIHR()" style="font-size:11px;padding:4px 10px">📥 Excel</button><button class="bt bo" onclick="window.print()" style="font-size:11px;padding:4px 10px">🖨️ Print</button></div></div><p style="color:var(--muted);font-size:12px;margin:0 0 12px">${oc.length} guests · ${rdtFrom===rdtTo?rdtFrom:rdtFrom+" → "+rdtTo}</p>
+${oc.length?`<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Room</th><th>Type</th><th>Guest</th><th>Phone</th><th>In</th><th>Out</th><th>Rate</th><th>Nights</th><th>Balance</th>${ur==="admin"?"<th>Actions</th>":""}</tr></thead><tbody>${oc.map(r=>{const n=Math.max(1,Math.ceil((new Date()-new Date(r.cin))/86400000));return`<tr><td><b>${r.n}</b></td><td>${CL[r.c]}</td><td>${r.gn}</td><td>${r.ph||"-"}</td><td>${r.cin}</td><td>${r.cot}</td><td>AED ${r.rate||0}</td><td>${n}</td><td style="font-weight:600;color:${calcBal(r)>0?"var(--occ)":"var(--avl)"}">AED ${calcBal(r).toFixed(2)}</td>${ur==="admin"?`<td><button class="bt bo" style="font-size:10px;padding:2px 7px" onclick="showAM(${r.id})">Edit</button></td>`:""}</tr>`;}).join("")}</tbody></table></div>`:`<p style="text-align:center;color:var(--muted);padding:20px">No in-house guests for selected range</p>`}</div>`;
+}
+
+function rTA(){
+// Arrivals: check-in date within From–To range
+const arr=BK.filter(b=>b.ci>=rdtFrom&&b.ci<=rdtTo&&(b.st==="confirmed"||b.st==="pre-arrival"||b.st==="checked-in"));
+// Group by date for multi-day range
+const grouped={};
+arr.forEach(b=>{if(!grouped[b.ci])grouped[b.ci]=[];grouped[b.ci].push(b);});
+const dates=Object.keys(grouped).sort();
+const isSingleDay=rdtFrom===rdtTo;
+
+return dateRangePicker('Arrival Date Range')+`<div class="cd">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+  <h3 style="margin:0">🛬 Arrivals Report</h3>
+  <div style="display:flex;gap:6px">
+    <button class="bt bo" onclick="exArr()" style="font-size:11px;padding:4px 10px">📥 Excel</button>
+    <button class="bt bo" onclick="window.print()" style="font-size:11px;padding:4px 10px">🖨️ Print</button>
+  </div>
+</div>
+<p style="color:var(--muted);font-size:12px;margin:0 0 12px">${arr.length} arrival${arr.length!==1?"s":""} · ${rdtFrom===rdtTo?rdtFrom:rdtFrom+" → "+rdtTo}</p>
+${arr.length?(isSingleDay?
+// Single day — simple table with Check In button
+`<div style="overflow-x:auto"><table class="tbl"><thead><tr>
+<th>Room</th><th>Guest</th><th>Phone</th><th>Check-in</th><th>Check-out</th><th>Status</th><th>Action</th>
+${ur==="admin"?"<th>Admin</th>":""}
+</tr></thead><tbody>
+${arr.map(b=>{
+const statusColor=b.st==="checked-in"?"#10B981":b.st==="confirmed"?"#2563EB":"#F59E0B";
+return`<tr>
+<td><b>${b.rn}</b></td>
+<td>${b.gn}</td>
+<td>${b.ph||"-"}</td>
+<td><b style="color:#10B981">${b.ci}</b></td>
+<td>${b.co}</td>
+<td><span style="background:${statusColor}22;color:${statusColor};padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">${b.st}</span></td>
+<td>${b.st!=="checked-in"?`<button class="bt bp" style="font-size:11px;padding:4px 10px" onclick="cfb2('${b.id}')">✅ Check In</button>`:`<span style="color:#10B981;font-weight:600;font-size:12px">✅ Checked In</span>`}</td>
+${ur==="admin"?`<td style="white-space:nowrap"><button class="bt bo" style="font-size:10px;padding:2px 6px;margin-right:4px" onclick="editBK2(${BK.indexOf(b)})">Edit</button><button class="bt bd" style="font-size:10px;padding:2px 6px" onclick="delBK(${BK.indexOf(b)})">Del</button></td>`:""}
+</tr>`;}).join("")}
+</tbody></table></div>`
+:
+// Multi-day — grouped by date
+dates.map(d=>`
+<div style="margin-bottom:18px">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:8px 12px;background:linear-gradient(90deg,#EFF6FF,transparent);border-left:3px solid #2563EB;border-radius:4px">
+    <span style="font-weight:700;color:#1E3A5F">${d}</span>
+    <span style="background:#2563EB;color:#fff;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:600">${grouped[d].length} arrival${grouped[d].length!==1?"s":""}</span>
+  </div>
+  <div style="overflow-x:auto"><table class="tbl"><thead><tr>
+    <th>Room</th><th>Guest</th><th>Phone</th><th>Check-out</th><th>Status</th><th>Action</th>
+    ${ur==="admin"?"<th>Admin</th>":""}
+  </tr></thead><tbody>
+  ${grouped[d].map(b=>{
+    const statusColor=b.st==="checked-in"?"#10B981":b.st==="confirmed"?"#2563EB":"#F59E0B";
+    return`<tr>
+    <td><b>${b.rn}</b></td><td>${b.gn}</td><td>${b.ph||"-"}</td><td>${b.co}</td>
+    <td><span style="background:${statusColor}22;color:${statusColor};padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">${b.st}</span></td>
+    <td>${b.st!=="checked-in"?`<button class="bt bp" style="font-size:11px;padding:4px 10px" onclick="cfb2('${b.id}')">✅ Check In</button>`:`<span style="color:#10B981;font-weight:600;font-size:12px">✅ Done</span>`}</td>
+    ${ur==="admin"?`<td style="white-space:nowrap"><button class="bt bo" style="font-size:10px;padding:2px 6px;margin-right:4px" onclick="editBK2(${BK.indexOf(b)})">Edit</button><button class="bt bd" style="font-size:10px;padding:2px 6px" onclick="delBK(${BK.indexOf(b)})">Del</button></td>`:""}
+    </tr>`;}).join("")}
+  </tbody></table></div>
+</div>`).join("")
+):`<p style="text-align:center;color:var(--muted);padding:30px">No arrivals found for ${rdtFrom===rdtTo?rdtFrom:rdtFrom+" → "+rdtTo}</p>`}
+</div>`;
+}
+
+function rTD(){
+const dep=BK.filter(b=>b.co>=rdtFrom&&b.co<=rdtTo&&b.st==="checked-in");
+const grouped={};
+dep.forEach(b=>{if(!grouped[b.co])grouped[b.co]=[];grouped[b.co].push(b);});
+const dates=Object.keys(grouped).sort();
+const isSingleDay=rdtFrom===rdtTo;
+
+return dateRangePicker('Departure Date Range')+`<div class="cd">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+  <h3 style="margin:0">🛫 Departures Report</h3>
+  <div style="display:flex;gap:6px">
+    <button class="bt bo" onclick="exDep()" style="font-size:11px;padding:4px 10px">📥 Excel</button>
+    <button class="bt bo" onclick="window.print()" style="font-size:11px;padding:4px 10px">🖨️ Print</button>
+  </div>
+</div>
+<p style="color:var(--muted);font-size:12px;margin:0 0 12px">${dep.length} departure${dep.length!==1?"s":""} · ${rdtFrom===rdtTo?rdtFrom:rdtFrom+" → "+rdtTo}</p>
+${dep.length?(isSingleDay?
+`<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Room</th><th>Guest</th><th>Phone</th><th>Check-in</th><th>Check-out</th><th>Action</th>${ur==="admin"?"<th>Admin</th>":""}</tr></thead><tbody>
+${dep.map(b=>{const r=R.find(x=>x.n===b.rn);return`<tr><td><b>${b.rn}</b></td><td>${b.gn}</td><td>${b.ph||"-"}</td><td>${b.ci}</td><td><b style="color:#EF4444">${b.co}</b></td><td>${r?`<button class="bt bd" style="font-size:11px;padding:4px 10px" onclick="dco(${r.id})">Check Out</button>`:"-"}</td>${ur==="admin"?`<td><button class="bt bo" style="font-size:10px;padding:2px 6px" onclick="editBK2(${BK.indexOf(b)})">Edit</button></td>`:""}</tr>`;}).join("")}
+</tbody></table></div>`
+:
+dates.map(d=>`
+<div style="margin-bottom:18px">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:8px 12px;background:linear-gradient(90deg,#FFF1F2,transparent);border-left:3px solid #EF4444;border-radius:4px">
+    <span style="font-weight:700;color:#1E3A5F">${d}</span>
+    <span style="background:#EF4444;color:#fff;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:600">${grouped[d].length} departure${grouped[d].length!==1?"s":""}</span>
+  </div>
+  <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Room</th><th>Guest</th><th>Phone</th><th>Check-in</th><th>Action</th>${ur==="admin"?"<th>Admin</th>":""}</tr></thead><tbody>
+  ${grouped[d].map(b=>{const r=R.find(x=>x.n===b.rn);return`<tr><td><b>${b.rn}</b></td><td>${b.gn}</td><td>${b.ph||"-"}</td><td>${b.ci}</td><td>${r?`<button class="bt bd" style="font-size:11px;padding:4px 10px" onclick="dco(${r.id})">Check Out</button>`:"-"}</td>${ur==="admin"?`<td><button class="bt bo" style="font-size:10px;padding:2px 6px" onclick="editBK2(${BK.indexOf(b)})">Edit</button></td>`:""}</tr>`;}).join("")}
+  </tbody></table></div>
+</div>`).join("")
+):`<p style="text-align:center;color:var(--muted);padding:30px">No departures found for ${rdtFrom===rdtTo?rdtFrom:rdtFrom+" → "+rdtTo}</p>`}
+</div>`;
+}
+
+function rEG(){
+const oc=occ().filter(r=>r.cot&&r.cot<=rdtTo);
+return dateRangePicker('As of Date Range')+`<div class="cd"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="margin:0">Extended / Overstay Guests</h3><div style="display:flex;gap:6px"><button class="bt bo" onclick="exExt()" style="font-size:11px;padding:4px 10px">📥 Excel</button><button class="bt bo" onclick="window.print()" style="font-size:11px;padding:4px 10px">Print</button></div></div>
+<p style="color:var(--muted);font-size:12px;margin:0 0 12px">${oc.length} extended guests as of ${rdtTo}</p>
+${oc.length?`<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Room</th><th>Guest</th><th>Phone</th><th>Check-in</th><th>Orig Checkout</th><th>Days Ext.</th><th>Rate</th><th>Extra Due</th>${ur==="admin"?"<th>Actions</th>":""}</tr></thead><tbody>${oc.map(r=>{
+const orig=new Date(r.cot),sel=new Date(rdtTo);
+const extDays=Math.max(0,Math.ceil((sel-orig)/86400000));
+const extDue=extDays*(r.rate||0);
+return`<tr><td><b>${r.n}</b></td><td>${r.gn}</td><td>${r.ph||"-"}</td><td>${r.cin}</td><td style="color:var(--occ);font-weight:600">${r.cot}</td><td style="color:var(--occ);font-weight:700">${extDays} days</td><td>AED ${r.rate||0}</td><td style="color:var(--occ);font-weight:700">AED ${extDue.toFixed(2)}</td>${ur==="admin"?`<td style="white-space:nowrap"><button class="bt bo" style="font-size:9px;padding:2px 5px;margin-right:2px" onclick="showAM(${r.id})">Edit</button><button class="bt bd" style="font-size:9px;padding:2px 5px" onclick="dco(${r.id})">Out</button></td>`:""}</tr>`;}).join("")}
+<tr style="background:#FEF2F2;font-weight:700"><td colspan="7">TOTAL EXTENDED CHARGES</td><td style="color:var(--occ)">AED ${oc.reduce((a,r)=>{const d=Math.max(0,Math.ceil((new Date(rdtTo)-new Date(r.cot))/86400000));return a+d*(r.rate||0);},0).toFixed(2)}</td></tr>
+</tbody></table></div>`:`<div style="text-align:center;padding:30px;color:var(--muted)">No extended guests as of ${rdtTo}</div>`}</div>`;
+}
+function rNA(){
+const oc=occ(),s=gs();
+const rev=oc.reduce((a,r)=>a+(r.rate||0),0);
+const ocp=R.length?Math.round(oc.length/R.length*100):0;
+const dayPY=PY.filter(p=>p.dt>=rdtFrom&&p.dt<=rdtTo);
+const dayCash=dayPY.filter(p=>p.tp==="payment"&&p.mt==="cash").reduce((a,p)=>a+p.am,0);
+const dayCard=dayPY.filter(p=>p.tp==="payment"&&p.mt==="card").reduce((a,p)=>a+p.am,0);
+const dayBank=dayPY.filter(p=>p.tp==="payment"&&p.mt==="bank").reduce((a,p)=>a+p.am,0);
+const dayChg=dayPY.filter(p=>p.tp==="charge").reduce((a,p)=>a+p.am,0);
+const totalBal=oc.reduce((a,r)=>a+calcBal(r),0);
+const stdOcc=oc.filter(r=>r.c==="standard"),suiOcc=oc.filter(r=>r.c!=="standard");
+const stdRev=stdOcc.reduce((a,r)=>a+(r.rate||0),0),suiRev=suiOcc.reduce((a,r)=>a+(r.rate||0),0);
+const arrT=BK.filter(b=>b.ci>=rdtFrom&&b.ci<=rdtTo).length,depT=BK.filter(b=>b.co>=rdtFrom&&b.co<=rdtTo).length;
+const chgByCat={};dayPY.filter(p=>p.tp==="charge").forEach(p=>{const c=p.cat||p.ds||"Other";chgByCat[c]=(chgByCat[c]||0)+p.am;});
+
+return dateRangePicker('Audit Date')+`<div style="margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+${ur==="admin"?`<button class="bt bp" style="font-size:12px" onclick="runNA()">Run Night Audit</button>`:""}
+<button class="bt bo" style="font-size:11px;padding:4px 10px" onclick="window.print()">Print Report</button>
+<button class="bt bo" style="font-size:11px;padding:4px 10px" onclick="exNA()">📥 Excel</button>
+</div>
+<div class="cd" style="font-size:12px;line-height:1.6;color:#000">
+<div style="text-align:center;border-bottom:3px double #000;padding-bottom:10px;margin-bottom:14px">
+<h2 style="margin:0;font-size:20px;font-family:serif;letter-spacing:3px">NIGHT AUDIT REPORT</h2>
+<p style="margin:4px 0 0;font-size:14px;font-weight:700">CORNICHE PALACE HOTEL. L.L.C</p>
+<p style="margin:2px 0;font-size:11px;color:#555">AJMAN, UAE &nbsp;&bull;&nbsp; TRN: 100516367800003</p>
+<p style="margin:2px 0;font-size:11px;color:#555">Audit Date: <b>${rdtFrom===rdtTo?rdtTo:rdtFrom+" → "+rdtTo}</b> &nbsp;&bull;&nbsp; Generated: ${new Date().toLocaleString("en-GB")} &nbsp;&bull;&nbsp; User: ${uname||ur}</p>
+</div>
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;margin-bottom:14px;min-width:400px">
+<tr style="background:#1E3A5F;color:#fff"><td colspan="6" style="padding:8px 10px;font-weight:700;font-size:13px;letter-spacing:1px">SECTION 1: OCCUPANCY SUMMARY</td></tr>
+<tr>
+<td style="padding:8px;border:1px solid #ddd;text-align:center;background:#F0FDF4"><b style="font-size:18px;color:#059669">${s.av}</b><br><span style="font-size:10px">Vacant</span></td>
+<td style="padding:8px;border:1px solid #ddd;text-align:center;background:#FEF2F2"><b style="font-size:18px;color:#DC2626">${s.oc}</b><br><span style="font-size:10px">Occupied</span></td>
+<td style="padding:8px;border:1px solid #ddd;text-align:center;background:#FFFBEB"><b style="font-size:18px;color:#D97706">${s.cl}</b><br><span style="font-size:10px">Dirty</span></td>
+<td style="padding:8px;border:1px solid #ddd;text-align:center;background:#F5F5F4"><b style="font-size:18px;color:#57534E">${s.mt}</b><br><span style="font-size:10px">Maint</span></td>
+<td style="padding:8px;border:1px solid #ddd;text-align:center;background:#EEF2FF"><b style="font-size:18px;color:#4F46E5">${s.bk}</b><br><span style="font-size:10px">Blocked</span></td>
+<td style="padding:8px;border:2px solid #2563EB;text-align:center;background:#EFF6FF"><b style="font-size:18px;color:#2563EB">${ocp}%</b><br><span style="font-size:10px">Occupancy</span></td>
+</tr>
+</table>
+<table style="width:100%;border-collapse:collapse;margin-bottom:14px;min-width:360px">
+<tr style="background:#1E3A5F;color:#fff"><td colspan="4" style="padding:8px 10px;font-weight:700;font-size:13px;letter-spacing:1px">SECTION 2: REVENUE ANALYSIS</td></tr>
+<tr style="background:#F1F5F9"><th style="padding:6px 10px;border:1px solid #ddd;text-align:left;font-size:11px">Category</th><th style="padding:6px 10px;border:1px solid #ddd;text-align:center;font-size:11px">Rooms</th><th style="padding:6px 10px;border:1px solid #ddd;text-align:right;font-size:11px">Revenue</th><th style="padding:6px 10px;border:1px solid #ddd;text-align:right;font-size:11px">Avg Rate</th></tr>
+<tr><td style="padding:6px 10px;border:1px solid #ddd">Standard Rooms</td><td style="padding:6px 10px;border:1px solid #ddd;text-align:center">${stdOcc.length}</td><td style="padding:6px 10px;border:1px solid #ddd;text-align:right">AED ${stdRev.toFixed(2)}</td><td style="padding:6px 10px;border:1px solid #ddd;text-align:right">AED ${stdOcc.length?(stdRev/stdOcc.length).toFixed(2):"0.00"}</td></tr>
+<tr><td style="padding:6px 10px;border:1px solid #ddd">Suites & Villa</td><td style="padding:6px 10px;border:1px solid #ddd;text-align:center">${suiOcc.length}</td><td style="padding:6px 10px;border:1px solid #ddd;text-align:right">AED ${suiRev.toFixed(2)}</td><td style="padding:6px 10px;border:1px solid #ddd;text-align:right">AED ${suiOcc.length?(suiRev/suiOcc.length).toFixed(2):"0.00"}</td></tr>
+<tr style="background:#F0FDF4;font-weight:700"><td style="padding:6px 10px;border:1px solid #ddd">TOTAL ROOM REVENUE</td><td style="padding:6px 10px;border:1px solid #ddd;text-align:center">${oc.length}</td><td style="padding:6px 10px;border:1px solid #ddd;text-align:right;color:#059669;font-size:14px">AED ${rev.toFixed(2)}</td><td style="padding:6px 10px;border:1px solid #ddd;text-align:right">AED ${oc.length?(rev/oc.length).toFixed(2):"0.00"}</td></tr>
+</table>
+${Object.keys(chgByCat).length?`<table style="width:100%;border-collapse:collapse;margin-bottom:14px">
+<tr style="background:#1E3A5F;color:#fff"><td colspan="2" style="padding:8px 10px;font-weight:700;font-size:13px;letter-spacing:1px">SECTION 3: EXTRA CHARGES</td></tr>
+<tr style="background:#F1F5F9"><th style="padding:6px 10px;border:1px solid #ddd;text-align:left;font-size:11px">Category</th><th style="padding:6px 10px;border:1px solid #ddd;text-align:right;font-size:11px">Amount</th></tr>
+${Object.entries(chgByCat).map(([k,v])=>`<tr><td style="padding:6px 10px;border:1px solid #ddd">${k}</td><td style="padding:6px 10px;border:1px solid #ddd;text-align:right;color:#EF4444">AED ${v.toFixed(2)}</td></tr>`).join("")}
+<tr style="background:#FEF2F2;font-weight:700"><td style="padding:6px 10px;border:1px solid #ddd">TOTAL CHARGES</td><td style="padding:6px 10px;border:1px solid #ddd;text-align:right;color:#DC2626">AED ${dayChg.toFixed(2)}</td></tr>
+</table>`:""}
+<table style="width:100%;border-collapse:collapse;margin-bottom:14px">
+<tr style="background:#1E3A5F;color:#fff"><td colspan="4" style="padding:8px 10px;font-weight:700;font-size:13px;letter-spacing:1px">SECTION ${Object.keys(chgByCat).length?"4":"3"}: COLLECTIONS</td></tr>
+<tr>
+<td style="padding:8px;border:1px solid #ddd;text-align:center;width:25%;background:#ECFDF5"><b style="color:#10B981">AED ${dayCash.toFixed(2)}</b><br><span style="font-size:10px">Cash</span></td>
+<td style="padding:8px;border:1px solid #ddd;text-align:center;background:#EFF6FF"><b style="color:#2563EB">AED ${dayCard.toFixed(2)}</b><br><span style="font-size:10px">Credit Card</span></td>
+<td style="padding:8px;border:1px solid #ddd;text-align:center;background:#F5F3FF"><b style="color:#7C3AED">AED ${dayBank.toFixed(2)}</b><br><span style="font-size:10px">Bank Transfer</span></td>
+<td style="padding:8px;border:2px solid #10B981;text-align:center;background:#F0FDF4"><b style="color:#059669;font-size:14px">AED ${(dayCash+dayCard+dayBank).toFixed(2)}</b><br><span style="font-size:10px;font-weight:700">TOTAL COLLECTED</span></td>
+</tr>
+</table>
+<table style="width:100%;border-collapse:collapse;margin-bottom:14px">
+<tr style="background:#1E3A5F;color:#fff"><td colspan="3" style="padding:8px 10px;font-weight:700;font-size:13px;letter-spacing:1px">GUEST MOVEMENT</td></tr>
+<tr>
+<td style="padding:10px;border:1px solid #ddd;text-align:center;width:33%"><b style="font-size:16px">${oc.length}</b><br><span style="font-size:10px">In-House Guests</span></td>
+<td style="padding:10px;border:1px solid #ddd;text-align:center"><b style="font-size:16px;color:#10B981">${arrT}</b><br><span style="font-size:10px">Arrivals</span></td>
+<td style="padding:10px;border:1px solid #ddd;text-align:center"><b style="font-size:16px;color:#EF4444">${depT}</b><br><span style="font-size:10px">Departures</span></td>
+</tr>
+</table>
+<table style="width:100%;border-collapse:collapse;margin-bottom:14px;border:2px solid ${totalBal>0?"#EF4444":"#10B981"}">
+<tr><td style="padding:14px;text-align:center;background:${totalBal>0?"#FEF2F2":"#F0FDF4"}">
+<p style="font-size:11px;margin:0 0 4px;font-weight:700;letter-spacing:1px">TOTAL OUTSTANDING BALANCE</p>
+<p style="font-size:24px;font-weight:700;color:${totalBal>0?"#DC2626":"#059669"};margin:0;font-family:'Playfair Display SC',serif">AED ${totalBal.toFixed(2)}</p>
+</td></tr>
+</table>
+${NA.length?`<table style="width:100%;border-collapse:collapse;margin-bottom:14px">
+<tr style="background:#1E3A5F;color:#fff"><td colspan="5" style="padding:8px 10px;font-weight:700;font-size:13px;letter-spacing:1px">AUDIT HISTORY (Last 14 days)</td></tr>
+<tr style="background:#F1F5F9"><th style="padding:6px 10px;border:1px solid #ddd;text-align:left;font-size:11px">Date</th><th style="padding:6px 10px;border:1px solid #ddd;text-align:center;font-size:11px">Occupied</th><th style="padding:6px 10px;border:1px solid #ddd;text-align:center;font-size:11px">Occupancy</th><th style="padding:6px 10px;border:1px solid #ddd;text-align:right;font-size:11px">Revenue</th>${ur==="admin"?"<th>Action</th>":""}</tr>
+${NA.slice().reverse().slice(0,14).map(a=>`<tr><td style="padding:6px 10px;border:1px solid #ddd">${a.dt}</td><td style="padding:6px 10px;border:1px solid #ddd;text-align:center">${a.oc}</td><td style="padding:6px 10px;border:1px solid #ddd;text-align:center">${a.op}%</td><td style="padding:6px 10px;border:1px solid #ddd;text-align:right;font-weight:600">AED ${a.rv.toFixed?a.rv.toFixed(2):a.rv}</td>${ur==="admin"?`<td style="padding:6px 10px;border:1px solid #ddd"><button class="bt bd" style="font-size:9px;padding:2px 5px" onclick="delNA2(${NA.indexOf(a)})">Del</button></td>`:""}</tr>`).join("")}
+</table>`:""}
+</div>
+<div style="margin-top:20px;padding-top:12px;border-top:2px solid #000;display:flex;justify-content:space-between;font-size:11px">
+<div><p style="margin:0;font-weight:700">Prepared by: ${uname} (${ur})</p><p style="margin:16px 0 0">____________________</p><p style="margin:2px 0 0"><i>Night Auditor</i></p></div>
+<div style="text-align:center"><p style="margin:0;font-weight:700">Verified by:</p><p style="margin:16px 0 0">____________________</p><p style="margin:2px 0 0"><i>Front Office Manager</i></p></div>
+<div style="text-align:right"><p style="margin:0;font-weight:700">Approved by:</p><p style="margin:16px 0 0">____________________</p><p style="margin:2px 0 0"><i>General Manager</i></p></div>
+</div>
+</div>`;
+}
+function runNA(){
+const oc=occ(),td=TD(),rv=oc.reduce((a,r)=>a+(r.rate||0),0);
+if(NA.find(a=>a.dt===td))return alert("Night audit already run for today");
+NA.push({dt:td,oc:oc.length,op:R.length?Math.round(oc.length/R.length*100):0,rv,by:uname,at:new Date().toISOString(),id:crypto.randomUUID()});
+oc.forEach(r=>{PY.push({id:crypto.randomUUID(),rn:r.n,gn:r.gn,tp:"charge",mt:"system",am:r.rate||0,ds:"Room charge (night audit)",cat:"Room Charge",dt:td,tm:new Date().toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"}),by:uname,_ts:Date.now()});});
+sv();rn();
+}
+
+// ===== BOOKINGS =====
+function rBK(el){
+el.innerHTML=`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:14px">
+<h2 class="fd" style="font-size:22px;margin:0">Booking History</h2>
+${BK.length?`<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="bt bo" onclick="exBK()" style="font-size:12px">📥 Excel</button><button class="bt bo" onclick="window.print()" style="font-size:12px">🖨️ Print</button></div>`:""}
+</div>
+${BK.length?`<div class="cd" style="padding:0;overflow-x:auto"><table class="tbl"><thead><tr><th>Guest</th><th>Room</th><th>In</th><th>Out</th><th>Phone</th><th>Status</th><th>Rate</th><th>By</th><th>Actions</th></tr></thead><tbody>${BK.map((b,i)=>{
+const isOut=b.st==="checked-out"||b.st==="cancelled";
+const stBg={confirmed:"#DBEAFE","checked-in":"#DCFCE7","checked-out":"#F1F5F9",cancelled:"#FEE2E2"}[b.st]||"#F1F5F9";
+const stTx={confirmed:"#1D4ED8","checked-in":"#166534","checked-out":"#64748B",cancelled:"#DC2626"}[b.st]||"#64748B";
+return`<tr><td><b>${b.gn}</b></td><td>${b.rn}</td><td>${b.ci}</td><td>${b.co}</td><td>${b.ph||"-"}</td><td><span class="bg" style="background:${stBg};color:${stTx};text-transform:capitalize">${b.st.replace("-"," ")}</span></td><td>${b.rate?"AED "+b.rate:"-"}</td><td>${b.by||"-"}</td><td style="white-space:nowrap">
+<button class="bt bo" style="font-size:10px;padding:3px 7px;margin-right:3px" onclick="showFolioBK('${b.id}')">🧾 Folio</button>
+${isOut?`<button class="bt bg2" style="font-size:10px;padding:3px 7px;margin-right:3px" onclick="reCheckIn('${b.id}')">↻ Re-CI</button>`:""}
+${ur==="admin"?`<button class="bt bo" style="font-size:10px;padding:2px 6px;margin-right:3px" onclick="editBK2(${i})">✏️</button><button class="bt bd" style="font-size:10px;padding:2px 6px" onclick="delBK(${i})">🗑</button>`:""}
+</td></tr>`;}).join("")}</tbody></table></div>`:`<div class="cd" style="text-align:center;padding:48px;color:var(--muted)">No booking history</div>`}`;
+}
+
+function reCheckIn(bid){
+const b=BK.find(x=>x.id===bid);if(!b)return;
+const av=R.filter(r=>r.s==="available");
+if(!av.length)return alert("No vacant rooms available");
+const sameRoom=R.find(r=>r.n===b.rn&&r.s==="available");
+$("db").innerHTML=`<h3 class="fd" style="margin:0 0 6px">↻ Re-Check In — ${b.gn}</h3>
+<p style="color:var(--muted);font-size:12px;margin:0 0 14px">Previous stay: Room ${b.rn} · ${b.ci} → ${b.co}</p>
+<div style="margin-bottom:10px"><label>Room *</label><select id="rci-rm" class="sl">${sameRoom?`<option value="${sameRoom.id}" selected>Room ${sameRoom.n} (same as before)</option>`:""}${av.filter(a=>!sameRoom||a.id!==sameRoom.id).map(a=>`<option value="${a.id}">Room ${a.n} - ${CL[a.c]}</option>`).join("")}</select></div>
+<div class="g2" style="margin-bottom:10px"><div><label>Check-out *</label><input id="rci-co" class="ip" type="date"></div><div><label>Rate (AED/night) *</label><input id="rci-rt" class="ip" type="number" min="0" value="${b.rate||0}"></div></div>
+<label>Notes</label><textarea id="rci-nt" rows="2">${b.nt||""}</textarea>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button class="bt bo" onclick="cdl()">Cancel</button><button class="bt bg2" onclick="doReCheckIn('${b.id}')">↻ Re-Check In</button></div>`;
+$("do").classList.remove("hd");
+}
+function doReCheckIn(bid){
+const b=BK.find(x=>x.id===bid);if(!b)return;
+const rid=parseInt($("rci-rm").value),co=$("rci-co").value,rt=parseFloat($("rci-rt").value);
+if(!rid||!co||!rt)return alert("Fill room, check-out date and rate");
+const r=R.find(x=>x.id===rid);if(!r||r.s!=="available")return alert("Room not available");
+const td=TD();
+r.s="occupied";r.gn=b.gn;r.ph=b.ph;r.em=b.em;r.cin=td;r.cot=co;r.nt2=$("rci-nt").value.trim();r.rate=rt;r.by=uname;r.idn=b.idn||"";r.idimg=b.idimg||"";r._ts=Date.now();
+BK.unshift({id:crypto.randomUUID(),gn:b.gn,ph:b.ph,em:b.em,rn:r.n,ci:td,co,st:"checked-in",nt:r.nt2||"",rate:rt,idn:b.idn||"",by:uname,cr:new Date().toISOString(),_ts:Date.now(),reFrom:b.id});
+sv();cdl();rn();
+}
+
+function showFolioBK(bid){
+const b=BK.find(x=>x.id===bid);if(!b)return;
+showFolio(b.rn,b.gn,b);
+}
+function showFolio(rn,gn,bk){
+const charges=PY.filter(p=>p.rn===rn&&p.gn===gn&&p.tp==="charge");
+const payments=PY.filter(p=>p.rn===rn&&p.gn===gn&&p.tp==="payment");
+const totalChg=charges.reduce((a,p)=>a+p.am,0);
+const totalPay=payments.reduce((a,p)=>a+p.am,0);
+const bal=totalChg-totalPay;
+const folioNo="FOL"+(10000+(bk?BK.indexOf(bk):0));
+$("db").innerHTML=`<div style="max-width:560px;margin:0 auto;font-size:12px;line-height:1.5;color:#000">
+<div style="text-align:center;margin-bottom:12px"><h2 style="margin:0;font-size:18px;font-weight:700;font-family:serif">CORNICHE PALACE HOTEL. L.L.C</h2><p style="margin:2px 0;font-size:11px">AJMAN, UAE &bull; TRN: 100516367800003</p></div>
+<h3 style="text-align:center;font-size:15px;border:2px solid #000;padding:6px;margin:0 0 10px;letter-spacing:4px">G U E S T &nbsp; F O L I O</h3>
+<div style="display:flex;gap:20px;border:1px solid #ccc;padding:10px;margin-bottom:8px">
+<div style="flex:1"><p style="margin:0 0 4px"><b>Guest</b> : ${gn}</p><p style="margin:0 0 4px"><b>Room</b> : ${rn}</p><p style="margin:0 0 4px"><b>Phone</b> : ${bk?.ph||"-"}</p><p style="margin:0"><b>Status</b> : ${bk?bk.st:"-"}</p></div>
+<div style="flex:1;border-left:1px solid #ccc;padding-left:12px"><p style="margin:0 0 4px"><b>Folio No</b> : ${folioNo}</p><p style="margin:0 0 4px"><b>Date</b> : ${new Date().toLocaleDateString("en-GB")}</p><p style="margin:0 0 4px"><b>Arrival</b> : ${bk?bk.ci:"-"}</p><p style="margin:0"><b>Departure</b> : ${bk?bk.co:"-"}</p></div>
+</div>
+<table style="width:100%;border-collapse:collapse;font-size:12px;border:1px solid #ccc;margin-bottom:8px">
+<thead><tr style="background:#1E3A5F;color:#fff"><th style="padding:6px 8px;text-align:left">Date</th><th style="padding:6px 8px;text-align:left">Description</th><th style="padding:6px 8px;text-align:left">Method</th><th style="padding:6px 8px;text-align:right">Charge</th><th style="padding:6px 8px;text-align:right">Payment</th></tr></thead>
+<tbody>
+${[...charges,...payments].sort((a,b)=>(a.dt+a.tm).localeCompare(b.dt+b.tm)).map(p=>`<tr><td style="padding:5px 8px;border-bottom:1px solid #eee">${p.dt}</td><td style="padding:5px 8px;border-bottom:1px solid #eee">${p.ds||p.cat||"-"}</td><td style="padding:5px 8px;border-bottom:1px solid #eee">${p.mt||"-"}</td><td style="padding:5px 8px;border-bottom:1px solid #eee;text-align:right;color:#DC2626">${p.tp==="charge"?"AED "+p.am.toFixed(2):"-"}</td><td style="padding:5px 8px;border-bottom:1px solid #eee;text-align:right;color:#059669">${p.tp==="payment"?"AED "+p.am.toFixed(2):"-"}</td></tr>`).join("")||`<tr><td colspan="5" style="padding:14px;text-align:center;color:#94A3B8">No transactions</td></tr>`}
+<tr style="background:#F1F5F9;font-weight:700"><td colspan="3" style="padding:8px">TOTALS</td><td style="padding:8px;text-align:right;color:#DC2626">AED ${totalChg.toFixed(2)}</td><td style="padding:8px;text-align:right;color:#059669">AED ${totalPay.toFixed(2)}</td></tr>
+<tr style="background:${bal>0?"#FEF2F2":"#F0FDF4"};font-weight:700"><td colspan="4" style="padding:10px;text-align:right">BALANCE DUE</td><td style="padding:10px;text-align:right;font-size:14px;color:${bal>0?"#DC2626":"#059669"}">AED ${bal.toFixed(2)}</td></tr>
+</tbody></table>
+<div style="display:flex;justify-content:space-between;margin-top:24px;border-top:1px solid #ccc;padding-top:8px;font-size:11px">
+<div><p style="margin:0">${uname||ur}</p><p style="margin:0"><b><i>Cashier's Signature</i></b></p></div>
+<div style="text-align:right"><p style="margin:0">&nbsp;</p><p style="margin:0"><b>Guest Signature</b></p></div>
+</div>
+</div>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button class="bt bo" onclick="cdl()">Close</button><button class="bt bp" onclick="window.print()">🖨️ Print Folio</button></div>`;
+$("do").classList.remove("hd");
+}
+
+// ===== SETTINGS =====
+function rST(el){
+el.innerHTML=`<h2 class="fd" style="font-size:22px;margin:0 0 16px">Settings</h2>
+<div class="cd" style="margin-bottom:12px">
+  <h3 style="margin:0 0 8px;font-size:15px">Hotel Info</h3>
+  <p style="color:var(--muted);font-size:13px;margin:0">Corniche Palace Hotel LLC — Ajman, UAE</p>
+  <p style="color:var(--muted);font-size:13px;margin:4px 0 0">Total Rooms: ${R.length} (${R.filter(r=>r.c==="standard").length} Standard, ${R.filter(r=>r.c==="1br-suite").length} 1BR Suite, ${R.filter(r=>r.c==="2br-suite").length} 2BR Suite, ${R.filter(r=>r.c==="spa").length} SPA)</p>
+</div>
+${ur==="admin"?`
+<div class="cd" style="margin-bottom:12px">
+  <h3 style="margin:0 0 8px;font-size:15px">Change PIN Codes</h3>
+  <div class="g2" style="margin-bottom:10px">
+    <div><label>Admin PIN (current: ${PINS.admin})</label><input id="s-apin" class="ip" type="password" maxlength="4" placeholder="New admin PIN" inputmode="numeric"></div>
+    <div><label>Staff Default PIN (current: ${PINS.staff})</label><input id="s-spin" class="ip" type="password" maxlength="4" placeholder="New staff PIN" inputmode="numeric"></div>
+  </div>
+  <button class="bt bp" style="font-size:12px" onclick="const a=$('s-apin').value,s=$('s-spin').value;if(a&&a.length===4){PINS.admin=a;localStorage.setItem('cp5_apin',a);}if(s&&s.length===4){PINS.staff=s;localStorage.setItem('cp5_spin',s);}sv();alert('PIN updated!');rn();">Save PINs</button>
+</div>
+<div class="cd" style="margin-bottom:12px">
+  <h3 style="margin:0 0 8px;font-size:15px">👥 Staff Accounts</h3>
+  <p style="color:var(--muted);font-size:12px;margin:0 0 10px">Each staff member has their own Name + PIN. All actions tracked.</p>
+  <div class="g2" style="margin-bottom:8px">
+    <div><label>Staff Name</label><input id="sf-nm" class="ip" placeholder="Enter name"></div>
+    <div><label>PIN (4 digits)</label><input id="sf-pn" class="ip" maxlength="4" placeholder="e.g. 1234" inputmode="numeric"></div>
+  </div>
+  <button class="bt bp" style="font-size:12px;margin-bottom:12px" onclick="addStaff()">+ Add Staff</button>
+  ${STAFF.length?`<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>Name</th><th>PIN</th><th>Action</th></tr></thead><tbody>${STAFF.map((s,i)=>`<tr><td>${i+1}</td><td><b>${s.name}</b></td><td>${s.pin}</td><td><button class="bt bo" style="font-size:10px;padding:2px 7px;margin-right:4px" onclick="editStaff(${i})">Edit</button><button class="bt bd" style="font-size:10px;padding:2px 7px" onclick="delStaff(${i})">Del</button></td></tr>`).join("")}</tbody></table></div>`:""}
+</div>`:""}
+<div class="cd" style="margin-bottom:12px">
+  <h3 style="margin:0 0 4px;font-size:15px">☁️ GitHub Gist Sync — Forever Free</h3>
+  <p style="color:var(--muted);font-size:12px;margin:0 0 10px">PC, Laptop, Phone, Tablet — ඕනෑ device එකෙකින් update කළොත් සියල්ලටම sync වෙනවා!</p>
+  <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:12px;margin-bottom:12px;font-size:12px;color:#1E40AF">
+    <b>🔧 One-Time Setup:</b><br>
+    1️⃣ <b>github.com</b> → Free account → <b>gist.github.com</b> → New gist → filename: <code style="background:#DBEAFE;padding:1px 4px;border-radius:3px">corniche_pms_data.json</code> → content: <code style="background:#DBEAFE;padding:1px 4px;border-radius:3px">{}</code> → Create public gist<br>
+    2️⃣ Copy <b>Gist ID</b> from URL: gist.github.com/username/<b>THIS_PART</b><br>
+    3️⃣ github.com → Settings → Developer settings → Personal access tokens → Tokens (classic) → New token → check <b>gist</b> → Generate → Copy<br>
+    4️⃣ Paste below → Save → Share this HTML file to all devices ✅
+  </div>
+  <div style="margin-bottom:10px"><label>GitHub Token (ghp_...)</label><input id="gh-token" class="ip" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" value="${GH_TOKEN}"></div>
+  <div style="margin-bottom:12px"><label>Gist ID</label><input id="gh-gist" class="ip" placeholder="e.g. a1b2c3d4e5f6abc123..." value="${GH_GIST_ID}"></div>
+  <div style="margin-bottom:10px;padding:8px 12px;border-radius:8px;font-size:12px;background:${GH_TOKEN&&GH_GIST_ID?"#ECFDF5":"#FFF7ED"};border:1px solid ${GH_TOKEN&&GH_GIST_ID?"#A7F3D0":"#FED7AA"};color:${GH_TOKEN&&GH_GIST_ID?"#065F46":"#92400E"}">
+    ${GH_TOKEN&&GH_GIST_ID?`✅ GitHub credentials saved. Status: <b id="sync-status2">checking...</b>`:`⚠️ No credentials saved yet. Enter Token and Gist ID below, then click Save & Activate.`}
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+    <button class="bt bp" style="font-size:12px" onclick="saveGHConfig()">💾 Save & Activate</button>
+    <button class="bt bo" style="font-size:12px" onclick="manualSync()">🔄 Sync Now</button>
+    <button class="bt bo" style="font-size:12px" onclick="cloudSave().then(()=>showSyncToast('✅ Pushed to GitHub!'))">⬆️ Push</button>
+    <button class="bt bo" style="font-size:12px" onclick="cloudLoad().then(ok=>showSyncToast(ok?'📥 Pulled from GitHub!':'No new data in Gist'))">📥 Pull</button>
+    <button class="bt bo" style="font-size:12px" onclick="testGHConnection()">🔍 Test Connection</button>
+  </div>
+  <p style="color:var(--muted);font-size:11px;margin:0">Auto sync every 10 seconds when credentials are saved.</p>
+</div>
+<div class="cd" style="margin-bottom:12px">
+  <h3 style="margin:0 0 8px;font-size:15px">📱 Install as App</h3>
+  <p style="color:var(--muted);font-size:12px;margin:0 0 8px">Install on any device for offline access.</p>
+  <button id="pwa-btn-2" class="bt bp" style="font-size:12px;display:none" onclick="installPWA()">📲 Install App</button>
+  <p style="color:var(--muted);font-size:11px;margin:6px 0 0"><b>Android:</b> Chrome → Menu (⋮) → Add to Home Screen<br><b>iPhone:</b> Safari → Share (↑) → Add to Home Screen<br><b>PC/Laptop:</b> Chrome → Address bar install icon (⊕)</p>
+</div>
+<div class="cd" style="margin-bottom:12px">
+  <h3 style="margin:0 0 8px;font-size:15px">Data Management</h3>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="bt bo" onclick="const d=JSON.stringify({R,BK,PY,NA});const b=new Blob([d],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='corniche_backup_'+TD()+'.json';a.click();">💾 Export Backup</button>
+    ${ur==="admin"?`<button class="bt bd" onclick="if(confirm('⚠️ RESET ALL DATA?')){PY=[];BK=[];NA=[];R=RI.map(r=>({...r,s:'available'}));sv();alert('Reset complete');rn();}">⚠️ Reset All</button>`:""}
+  </div>
+</div>`;
+// sync pwa-btn-2
+setTimeout(()=>{const b2=document.getElementById("pwa-btn-2");if(b2&&dip)b2.style.display="inline-flex";},100);
+}
+
+// ===== ID HELPERS =====
+function prevIdImg(inp){
+const f=inp.files[0];if(!f)return;
+const rd=new FileReader();rd.onload=function(e){
+const img=document.getElementById("cid-prev-img");
+if(img){img.src=e.target.result;document.getElementById("cid-preview").style.display="block";}
+};rd.readAsDataURL(f);
+}
+function prevIdImgAM(inp){
+const f=inp.files[0];if(!f)return;
+const rd=new FileReader();rd.onload=function(e){
+const img=document.getElementById("am-idimg-prev");
+if(img){img.src=e.target.result;img.style.display="block";}
+};rd.readAsDataURL(f);
+}
+function viewIdImg(src){
+const w=window.open();w.document.write('<html><head><title>Guest ID</title></head><body style="margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#000"><img src="'+src+'" style="max-width:95vw;max-height:95vh"></body></html>');
+}
+function dlIdImg(u,n){const a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();document.body.removeChild(a);}
+
+// ===== EXCEL EXPORTS =====
+function exportCSV(fn,hd,dt){const rows=[hd,...dt];const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");const b=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn+"_"+TD()+".csv";document.body.appendChild(a);a.click();document.body.removeChild(a);}
+function exIHR(){const oc=occ();exportCSV("InHouse_Report",["Room","Type","Guest","Phone","Check-in","Check-out","Rate","Nights","Balance","By"],oc.map(r=>{const n=Math.max(1,Math.ceil((new Date()-new Date(r.cin))/86400000));return[r.n,CL[r.c],r.gn,r.ph||"",r.cin,r.cot,r.rate||0,n,calcBal(r).toFixed(2),r.by||""];}));}
+function exArr(){exportCSV("Arrivals",["Room","Guest","Phone","Check-out","Status"],BK.filter(b=>b.ci===rdt&&b.st==="confirmed").map(b=>[b.rn,b.gn,b.ph||"",b.co,b.st]));}
+function exDep(){exportCSV("Departures",["Room","Guest","Phone","Check-in","Status"],BK.filter(b=>b.co===rdt&&b.st==="checked-in").map(b=>[b.rn,b.gn,b.ph||"",b.ci,b.st]));}
+function exExt(){exportCSV("Extended_Guests",["Room","Guest","Phone","Check-in","Orig Checkout","Days Extended","Rate","Extra Due"],occ().filter(r=>r.cot&&r.cot<=rdt).map(r=>{const d=Math.max(0,Math.ceil((new Date(rdt)-new Date(r.cot))/86400000));return[r.n,r.gn,r.ph||"",r.cin,r.cot,d,r.rate||0,(d*(r.rate||0)).toFixed(2)];}));}
+function exCR(){exportCSV("Cashier_Report",["Time","Room","Guest","Type","Method","Description","Amount","By"],PY.filter(p=>p.dt===rdt).map(p=>[p.tm,p.rn,p.gn,p.tp,p.mt,p.ds||"",p.am.toFixed(2),p.by||""]));}
+function exCS(){const all=PY;const dates=[...new Set(all.map(p=>p.dt))].sort().reverse();exportCSV("Cashier_Summary",["Date","Cash","Card","Bank","Charges","Net Received","Txns"],dates.map(d=>{const dp=all.filter(p=>p.dt===d);return[d,dp.filter(p=>p.tp==="payment"&&p.mt==="cash").reduce((a,p)=>a+p.am,0).toFixed(2),dp.filter(p=>p.tp==="payment"&&p.mt==="card").reduce((a,p)=>a+p.am,0).toFixed(2),dp.filter(p=>p.tp==="payment"&&p.mt==="bank").reduce((a,p)=>a+p.am,0).toFixed(2),dp.filter(p=>p.tp==="charge").reduce((a,p)=>a+p.am,0).toFixed(2),dp.filter(p=>p.tp==="payment").reduce((a,p)=>a+p.am,0).toFixed(2),dp.length];}));}
+function exNA(){const oc=occ();const s=gs();const rv=oc.reduce((a,r)=>a+(r.rate||0),0);exportCSV("Night_Audit",["Room","Type","Guest","Phone","In","Out","Rate","Balance","By"],[...oc.map(r=>[r.n,CL[r.c],r.gn,r.ph||"",r.cin,r.cot,r.rate||0,calcBal(r).toFixed(2),r.by||""]),[""],["Occupancy %",R.length?Math.round(oc.length/R.length*100)+"%":""],["Total Revenue","AED "+rv.toFixed(2)]]);}
+function exBK(){exportCSV("Booking_History",["Guest","Room","Check-in","Check-out","Phone","Status","Rate","By"],BK.map(b=>[b.gn,b.rn,b.ci,b.co,b.ph||"",b.st,b.rate||"",b.by||""]));}
+
+// ===== STAFF MANAGEMENT =====
+function addStaff(){const n=$("sf-nm").value.trim(),p=$("sf-pn").value.trim();if(!n||!p||p.length!==4)return alert("Enter name and 4-digit PIN");if(STAFF.find(s=>s.name.toLowerCase()===n.toLowerCase()))return alert("Name already exists");STAFF.push({id:crypto.randomUUID(),name:n,pin:p});sv();rn();}
+function editStaff(i){const s=STAFF[i];if(!s)return;$("db").innerHTML=`<h3 class="fd" style="margin:0 0 14px">Edit Staff</h3><div class="form-group" style="margin-bottom:10px"><label>Name</label><input id="esn" class="ip" value="${s.name}"></div><div class="form-group" style="margin-bottom:14px"><label>PIN (4 digits)</label><input id="esp" class="ip" maxlength="4" value="${s.pin}" inputmode="numeric"></div><div style="display:flex;justify-content:flex-end;gap:8px"><button class="bt bo" onclick="cdl()">Cancel</button><button class="bt bp" onclick="STAFF[${i}].name=$('esn').value.trim();STAFF[${i}].pin=$('esp').value.trim();sv();cdl();rn()">Save</button></div>`;$("do").classList.remove("hd");}
+function delStaff(i){if(!confirm("Delete "+STAFF[i].name+"?"))return;STAFF.splice(i,1);sv();rn();}
+
+// ===== ROOM ACTIONS =====
+function oa(id){const r=R.find(x=>x.id===id);if(r.s==="available")oci(id);else if(r.s==="occupied")oco(id);else osd(id);}
+function oci(id){
+const r=R.find(x=>x.id===id);
+$("db").innerHTML=`<h3 class="fd" style="margin:0 0 6px">Check In — Room ${r.n}</h3>
+<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px">
+  <span class="bg" style="background:#F1F5F9">${CL[r.c]}</span>
+  <span class="bg" style="background:#F1F5F9">${BL[r.b]}</span>
+  <span class="bg" style="background:#F1F5F9">${r.ft}</span>
+</div>
+<div class="form-group" style="margin-bottom:10px"><label>Guest Name *</label><input id="cn" class="ip"></div>
+<div class="g2" style="margin-bottom:10px"><div><label>Phone</label><input id="cp" class="ip" placeholder="+971" inputmode="tel"></div><div><label>Email</label><input id="ce" class="ip" type="email"></div></div>
+<div class="g2" style="margin-bottom:10px"><div><label>Check-out *</label><input id="cd2" class="ip" type="date"></div><div><label>Rate (AED/night) *</label><input id="cr" class="ip" type="number" min="0" inputmode="decimal"></div></div>
+<div class="g2" style="margin-bottom:10px"><div><label>ID / Passport No</label><input id="cid" class="ip" placeholder="Passport or Emirates ID"></div><div><label>📷 Upload ID Photo</label><input type="file" accept="image/*" capture="environment" class="ip" style="padding:4px" onchange="prevIdImg(this)"></div></div>
+<div id="cid-preview" style="display:none;margin-bottom:10px"><img id="cid-prev-img" style="max-height:120px;border-radius:8px;border:1px solid var(--border)"></div>
+<div class="form-group"><label>Notes</label><textarea id="cno" rows="2"></textarea></div>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+  <button class="bt bo" onclick="cdl()">Cancel</button>
+  <button class="bt bp" onclick="dci(${r.id})">✅ Check In</button>
+</div>`;
+$("do").classList.remove("hd");
+}
+function dci(id){
+const nm=$("cn").value.trim(),dt=$("cd2").value,rate=$("cr").value;
+if(!nm||!dt||!rate)return alert("Fill Name, Date, Rate");
+const r=R.find(x=>x.id===id),td=TD();
+r.s="occupied";r.gn=nm;r.ph=$("cp").value.trim();r.em=$("ce").value.trim();r.cin=td;r.cot=dt;r.nt2=$("cno").value.trim();r.rate=parseFloat(rate);r.by=uname;r.idn=$("cid").value.trim();
+const idPrev=document.getElementById("cid-prev-img");
+r.idimg=(idPrev&&idPrev.src&&idPrev.src.startsWith("data:"))?idPrev.src:"";
+BK.unshift({id:crypto.randomUUID(),gn:nm,ph:r.ph,em:r.em,rn:r.n,ci:td,co:dt,st:"checked-in",nt:r.nt2||"",rate:r.rate,idn:r.idn||"",by:uname,cr:new Date().toISOString(),_ts:Date.now()});
+sv();cdl();rn();
+}
+function oco(id){
+const r=R.find(x=>x.id===id),bal=calcBal(r);
+const rateHtml=ur==="admin"?`<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)"><label>Update Rate (AED)</label><div style="display:flex;gap:8px"><input id="er" class="ip" type="number" value="${r.rate||0}" style="flex:1"><button class="bt bp" style="font-size:12px;padding:8px 12px" onclick="R.find(x=>x.id===${r.id}).rate=parseFloat($('er').value);sv();oco(${r.id})">Update</button></div></div>`:"";
+$("db").innerHTML=`<h3 class="fd" style="margin:0 0 14px">Room ${r.n} — ${r.gn}</h3>
+<div style="background:#F8FAFC;border-radius:10px;padding:14px;font-size:13px;line-height:1.9;border:1px solid var(--border)">
+  <b>Guest:</b> ${r.gn}<br>
+  <b>ID/Passport:</b> ${r.idn||"-"}<br>
+  <b>Phone:</b> ${r.ph||"-"} · <b>Email:</b> ${r.em||"-"}<br>
+  <b>Check-in:</b> ${r.cin} · <b>Check-out:</b> ${r.cot}<br>
+  <b>Rate:</b> AED ${r.rate||0}/night · <b>By:</b> ${r.by||"-"}<br>
+  <b>Balance:</b> <span style="color:${bal>0?"var(--occ)":"var(--avl)"};font-weight:700">AED ${bal.toFixed(2)}</span>
+  ${r.nt2?`<br><b>Notes:</b> ${r.nt2}`:""}
+  ${r.idimg?`<div style="margin-top:8px"><b>ID Scan:</b><br><img src="${r.idimg}" style="max-height:100px;border-radius:8px;margin-top:4px;border:1px solid var(--border);cursor:pointer" onclick="viewIdImg('${r.idimg}')" title="Click to enlarge"><br><button class="bt bo" style="font-size:11px;padding:3px 8px;margin-top:4px" onclick="dlIdImg('${r.idimg}','guest_id_room_${r.n}.jpg')">⬇️ Download ID</button></div>`:""}
+</div>${rateHtml}
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+  <button class="bt bo" onclick="cdl()">Close</button>
+  <button class="bt bo" onclick="showFolio('${r.n}','${r.gn}',null)">🧾 Folio</button>
+  <button class="bt bd" style="margin-left:auto" onclick="dco(${r.id})">⇥ Check Out</button>
+</div>`;
+$("do").classList.remove("hd");
+}
+function dco(id){
+const r=R.find(x=>x.id===id);
+const bk=BK.find(x=>x.rn===r.n&&x.st==="checked-in");
+if(bk){bk.st="checked-out";bk.coAt=new Date().toISOString();bk._ts=Date.now();}
+r.s="cleaning";r.gn=undefined;r.ph=undefined;r.em=undefined;r.cin=undefined;r.cot=undefined;r.rate=undefined;r.nt2=undefined;r.idn=undefined;r.idimg=undefined;r.by=undefined;r._ts=Date.now();
+sv();cdl();rn();
+}
+function osd(id){
+const r=R.find(x=>x.id===id);
+$("db").innerHTML=`<h3 class="fd" style="margin:0 0 14px">Room ${r.n} — Change Status</h3>
+<div style="margin-bottom:14px"><label>Status</label><select id="ss" class="sl">
+<option value="available"${r.s==="available"?" selected":""}>✅ Vacant</option>
+<option value="maintenance"${r.s==="maintenance"?" selected":""}>🔧 Maintenance</option>
+<option value="cleaning"${r.s==="cleaning"?" selected":""}>🧹 Dirty</option>
+<option value="blocked"${r.s==="blocked"?" selected":""}>🔒 Block Mng</option>
+</select></div>
+<div style="display:flex;justify-content:flex-end;gap:8px">
+  <button class="bt bo" onclick="cdl()">Cancel</button>
+  <button class="bt bp" onclick="R.find(x=>x.id===${r.id}).s=$('ss').value;sv();cdl();rn()">Update</button>
+</div>`;
+$("do").classList.remove("hd");
+}
+
+// ===== NEW BOOKING =====
+function onb(){
+const av=R.filter(r=>r.s==="available");
+$("db").innerHTML=`<h3 class="fd" style="margin:0 0 14px">New Booking</h3>
+<div class="form-group" style="margin-bottom:10px"><label>Guest Name *</label><input id="bn" class="ip"></div>
+<div class="g2" style="margin-bottom:10px"><div><label>Phone</label><input id="bp2" class="ip" inputmode="tel"></div><div><label>Email</label><input id="be" class="ip" type="email"></div></div>
+<div class="form-group" style="margin-bottom:10px"><label>Room *</label><select id="br" class="sl"><option value="">Select room</option>${av.map(r=>`<option value="${r.n}">${r.n} - ${CL[r.c]} (${BL[r.b]})</option>`).join("")}</select></div>
+<div class="g2" style="margin-bottom:10px"><div><label>Check-in *</label><input id="bci" class="ip" type="date"></div><div><label>Check-out *</label><input id="bco" class="ip" type="date"></div></div>
+<div class="form-group"><label>Notes</label><textarea id="bnt" rows="2"></textarea></div>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+  <button class="bt bo" onclick="cdl()">Cancel</button>
+  <button class="bt bp" onclick="dnb()">Create Booking</button>
+</div>`;
+$("do").classList.remove("hd");
+}
+function dnb(){
+const nm=$("bn").value.trim(),rm=$("br").value,ci=$("bci").value,co=$("bco").value;
+if(!nm||!rm||!ci||!co)return alert("Fill all required fields");
+BK.unshift({id:crypto.randomUUID(),gn:nm,ph:$("bp2").value.trim(),em:$("be").value.trim(),rn:rm,ci,co,st:"confirmed",nt:$("bnt").value.trim(),rate:null,cr:new Date().toISOString(),_ts:Date.now()});
+sv();cdl();rn();
+}
+function cfb2(bid){
+const b=BK.find(x=>x.id===bid),r=R.find(x=>x.n===b.rn);
+if(!r||r.s!=="available")return alert("Room not available");
+oci(r.id);
+setTimeout(()=>{$("cn").value=b.gn;$("cp").value=b.ph||"";$("ce").value=b.em||"";$("cd2").value=b.co;$("cno").value=b.nt||"";if(b.idn)$("cid").value=b.idn;},50);
+}
+
+// ===== RECEIPT =====
+function showReceipt(pyObj,r){
+const rcNo="INHADV"+(10000+PY.length);
+const amt=pyObj.am;const words=numToWords(amt);
+$("db").innerHTML=`<div style="max-width:500px;margin:0 auto;font-size:12px;line-height:1.5;color:#000">
+<div style="text-align:center;margin-bottom:12px">
+<h2 style="margin:0;font-size:18px;font-weight:700;font-family:serif">CORNICHE PALACE HOTEL. L.L.C</h2>
+<p style="margin:2px 0;font-size:11px">AJMAN, UAE</p>
+<p style="margin:2px 0 10px;font-size:11px">TRN No: 100516367800003</p>
+</div>
+<h3 style="text-align:center;font-size:15px;border:2px solid #000;padding:6px;margin:0 0 10px;letter-spacing:4px">A D V A N C E &nbsp; R E C E I P T</h3>
+<div style="display:flex;gap:20px;border:1px solid #ccc;padding:10px;margin-bottom:8px">
+<div style="flex:1"><p style="margin:0 0 4px"><b>Guest</b> : ${pyObj.gn}</p><p style="margin:0 0 4px"><b>Room No</b> : ${pyObj.rn}</p><p style="margin:0"><b>Company</b> : WALK IN GUEST</p></div>
+<div style="flex:1;border-left:1px solid #ccc;padding-left:12px"><p style="margin:0 0 4px"><b>Receipt No</b> : ${rcNo}</p><p style="margin:0 0 4px"><b>Date</b> : ${pyObj.dt} ${pyObj.tm}</p><p style="margin:0 0 4px"><b>Arrival</b> : ${r?r.cin:"-"}</p><p style="margin:0"><b>Depart</b> : ${r?r.cot:"-"}</p></div>
+</div>
+<table style="width:100%;border-collapse:collapse;font-size:12px;border:1px solid #ccc"><tbody>
+<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;width:40%"><b>Received Currency</b></td><td style="padding:6px 10px;border-bottom:1px solid #eee">: AED</td></tr>
+<tr><td style="padding:6px 10px;border-bottom:1px solid #eee"><b>Received Amount</b></td><td style="padding:6px 10px;border-bottom:1px solid #eee">: ${amt.toFixed(2)}</td></tr>
+<tr><td style="padding:6px 10px;border-bottom:1px solid #eee"><b>Amount In Words</b></td><td style="padding:6px 10px;border-bottom:1px solid #eee">: AED ${words} Only</td></tr>
+<tr><td style="padding:6px 10px;border-bottom:1px solid #eee"><b>Payment Type</b></td><td style="padding:6px 10px;border-bottom:1px solid #eee">: ${pyObj.mt==="card"?"Credit Card":pyObj.mt==="bank"?"Bank Transfer":"Cash"}</td></tr>
+<tr><td style="padding:6px 10px;border-bottom:1px solid #eee"><b>Bank / Card Name</b></td><td style="padding:6px 10px;border-bottom:1px solid #eee">: ${pyObj.mt==="card"?(pyObj.c4?"****"+pyObj.c4:"CARD"):"-"}</td></tr>
+<tr><td style="padding:6px 10px;border-bottom:1px solid #eee"><b>Narration</b></td><td style="padding:6px 10px;border-bottom:1px solid #eee">: ${pyObj.ds||"-"}</td></tr>
+</tbody></table>
+<div style="display:flex;justify-content:space-between;margin-top:28px;border-top:1px solid #ccc;padding-top:8px;font-size:11px">
+<div><p style="margin:0;font-size:10px">${uname||ur}</p><p style="margin:0"><b><i>Cashier's Signature</i></b></p></div>
+<div style="text-align:right"><p style="margin:0">&nbsp;</p><p style="margin:0"><b>Guest Signature</b></p></div>
+</div>
+</div>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+<button class="bt bo" onclick="cdl()">Close</button>
+<button class="bt bp" onclick="window.print()">🖨️ Print</button>
+</div>`;
+$("do").classList.remove("hd");
+}
+
+function reprintReceipt(i){const p=PY[i];if(!p)return;const r=R.find(x=>x.n===p.rn);showReceipt(p,r);}
+
+// ===== NUMBER TO WORDS =====
+function numToWords(n){const a=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];const b=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];if(n===0)return"Zero";let s="";const num=Math.floor(n);if(num>=1000){s+=a[Math.floor(num/1000)]+" Thousand ";const rem=num%1000;if(rem>=100){s+=a[Math.floor(rem/100)]+" Hundred ";const r2=rem%100;if(r2>=20){s+=b[Math.floor(r2/10)]+" ";if(r2%10)s+=a[r2%10]+" ";}else if(r2>0)s+=a[r2]+" ";}else if(rem>=20){s+=b[Math.floor(rem/10)]+" ";if(rem%10)s+=a[rem%10]+" ";}else if(rem>0)s+=a[rem]+" ";}else if(num>=100){s+=a[Math.floor(num/100)]+" Hundred ";const r2=num%100;if(r2>=20){s+=b[Math.floor(r2/10)]+" ";if(r2%10)s+=a[r2%10]+" ";}else if(r2>0)s+=a[r2]+" ";}else if(num>=20){s+=b[Math.floor(num/10)]+" ";if(num%10)s+=a[num%10]+" ";}else s+=a[num]+" ";return s.trim();}
+
+// ===== EDIT / DELETE =====
+function editPY(i){
+const p=PY[i];if(!p)return;
+$("db").innerHTML=`<h3 class="fd" style="margin:0 0 14px">Edit Transaction</h3>
+<div class="g2" style="margin-bottom:10px"><div><label>Room</label><input class="ip" value="${p.rn}" disabled></div><div><label>Guest</label><input class="ip" value="${p.gn}" disabled></div></div>
+<div class="g2" style="margin-bottom:10px"><div><label>Type</label><select id="ep-tp" class="sl"><option value="payment"${p.tp==="payment"?" selected":""}>Payment</option><option value="charge"${p.tp==="charge"?" selected":""}>Charge</option></select></div><div><label>Method</label><input id="ep-mt" class="ip" value="${p.mt}"></div></div>
+<div class="g2" style="margin-bottom:10px"><div><label>Amount (AED)</label><input id="ep-am" class="ip" type="number" value="${p.am}" inputmode="decimal"></div><div><label>Description</label><input id="ep-ds" class="ip" value="${p.ds||""}"></div></div>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+  <button class="bt bo" onclick="cdl()">Cancel</button>
+  <button class="bt bp" onclick="PY[${i}].tp=$('ep-tp').value;PY[${i}].mt=$('ep-mt').value;PY[${i}].am=parseFloat($('ep-am').value)||0;PY[${i}].ds=$('ep-ds').value;sv();cdl();rn()">Save</button>
+</div>`;
+$("do").classList.remove("hd");
+}
+function delPY(i){if(!confirm("Delete this transaction?"))return;PY.splice(i,1);sv();rn();}
+function editBK2(i){
+const b=BK[i];if(!b)return;
+$("db").innerHTML=`<h3 class="fd" style="margin:0 0 14px">Edit Booking</h3>
+<div class="form-group" style="margin-bottom:10px"><label>Guest Name</label><input id="eb-gn" class="ip" value="${b.gn}"></div>
+<div class="g2" style="margin-bottom:10px"><div><label>Phone</label><input id="eb-ph" class="ip" value="${b.ph||""}"></div><div><label>Email</label><input id="eb-em" class="ip" value="${b.em||""}"></div></div>
+<div class="g2" style="margin-bottom:10px"><div><label>Room</label><input id="eb-rn" class="ip" value="${b.rn}"></div><div><label>Status</label><select id="eb-st" class="sl"><option value="confirmed"${b.st==="confirmed"?" selected":""}>Confirmed</option><option value="checked-in"${b.st==="checked-in"?" selected":""}>Checked In</option><option value="checked-out"${b.st==="checked-out"?" selected":""}>Checked Out</option><option value="cancelled"${b.st==="cancelled"?" selected":""}>Cancelled</option></select></div></div>
+<div class="g2" style="margin-bottom:10px"><div><label>Check-in</label><input id="eb-ci" class="ip" type="date" value="${b.ci}"></div><div><label>Check-out</label><input id="eb-co" class="ip" type="date" value="${b.co}"></div></div>
+<div class="form-group"><label>Notes</label><textarea id="eb-nt" rows="2">${b.nt||""}</textarea></div>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+  <button class="bt bo" onclick="cdl()">Cancel</button>
+  <button class="bt bp" onclick="BK[${i}].gn=$('eb-gn').value;BK[${i}].ph=$('eb-ph').value;BK[${i}].em=$('eb-em').value;BK[${i}].rn=$('eb-rn').value;BK[${i}].st=$('eb-st').value;BK[${i}].ci=$('eb-ci').value;BK[${i}].co=$('eb-co').value;BK[${i}].nt=$('eb-nt').value;BK[${i}]._ts=Date.now();sv();cdl();rn()">Save</button>
+</div>`;
+$("do").classList.remove("hd");
+}
+function delNA2(i){if(!confirm("Delete this audit record?"))return;NA.splice(i,1);sv();rn();}
+function delBK(i){if(!confirm("Delete this booking?"))return;BK.splice(i,1);sv();rn();}
+function saveGHConfig(){
+const t=document.getElementById("gh-token").value.trim();
+const g=document.getElementById("gh-gist").value.trim();
+if(!t||!g)return alert("Enter both Token and Gist ID");
+GH_TOKEN=t;GH_GIST_ID=g;
+localStorage.setItem("cp_gh_token",t);
+localStorage.setItem("cp_gh_gist",g);
+// Full reset of sync state
+isSyncing=false;syncRetries=0;syncEnabled=true;lastSyncAttempt=0;
+syncStatus="syncing";updSyncBadge();
+showSyncToast("✅ GitHub config saved! Testing connection...");
+testGHConnection();
+}
+
+async function testGHConnection(){
+if(!GH_TOKEN||!GH_GIST_ID){showSyncToast("⚠️ No GitHub credentials set");return;}
+showSyncToast("🔍 Testing GitHub connection...");
+try{
+const res=await fetch("https://api.github.com/gists/"+GH_GIST_ID,{
+method:"GET",
+headers:{"Authorization":"Bearer "+GH_TOKEN,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Cache-Control":"no-cache"}
+});
+if(res.status===200){
+showSyncToast("✅ Connection OK! Starting sync...");
+await cloudSave();
+await cloudLoad();
+showSyncToast("☁️ Sync complete! All devices will update.");
+rn();
+}else if(res.status===401){
+showSyncToast("❌ Invalid Token — check your GitHub token");
+alert("❌ GitHub Token is invalid or expired.\n\nGenerate a new token:\ngithub.com → Settings → Developer settings → Personal access tokens → Tokens (classic) → New token → check 'gist' → Generate");
+}else if(res.status===404){
+showSyncToast("❌ Gist not found — check Gist ID");
+alert("❌ Gist ID not found.\n\nMake sure:\n1. Gist ID is correct (from URL: gist.github.com/username/THIS_PART)\n2. The gist exists and is accessible");
+}else{
+showSyncToast("❌ Error: HTTP "+res.status);
+}
+}catch(e){
+showSyncToast("❌ Network error — check internet connection");
+alert("❌ Cannot reach GitHub API.\n\nCheck your internet connection and try again.\n\nError: "+e.message);
+}
+}
+function clearReportData(){
+$("db").innerHTML=`<h3 class="fd" style="margin:0 0 14px;color:#DC2626">🗑️ Clear Report Data</h3>
+<p style="color:var(--muted);font-size:13px;margin:0 0 14px">Select which data to clear. This action cannot be undone.</p>
+<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px">
+  <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;cursor:pointer;font-size:13px;color:var(--text)">
+    <input type="checkbox" id="clr-py" style="width:16px;height:16px;accent-color:#DC2626">
+    <div><b>Payment & Charge Transactions</b><br><span style="font-size:11px;color:var(--muted)">${PY.length} records — all cashier transaction history</span></div>
+  </label>
+  <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;cursor:pointer;font-size:13px;color:var(--text)">
+    <input type="checkbox" id="clr-bk" style="width:16px;height:16px;accent-color:#EA580C">
+    <div><b>Booking Records</b><br><span style="font-size:11px;color:var(--muted)">${BK.length} records — all booking history</span></div>
+  </label>
+  <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:8px;cursor:pointer;font-size:13px;color:var(--text)">
+    <input type="checkbox" id="clr-na" style="width:16px;height:16px;accent-color:#7C3AED">
+    <div><b>Night Audit History</b><br><span style="font-size:11px;color:var(--muted)">${NA.length} records — all audit logs</span></div>
+  </label>
+</div>
+<div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:10px 12px;margin-bottom:16px;font-size:12px;color:#DC2626">
+  ⚠️ <b>Warning:</b> Cleared data cannot be recovered. Make sure to export a backup first if needed.
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+  <button class="bt bo" style="font-size:12px;padding:5px 12px" onclick="const d=JSON.stringify({R,BK,PY,NA});const b=new Blob([d],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup_before_clear_'+TD()+'.json';a.click();">💾 Export Backup First</button>
+  <div style="display:flex;gap:8px">
+    <button class="bt bo" onclick="cdl()">Cancel</button>
+    <button class="bt bd" onclick="
+      const cp=document.getElementById('clr-py').checked;
+      const cb=document.getElementById('clr-bk').checked;
+      const cn=document.getElementById('clr-na').checked;
+      const cp=document.getElementById('clr-py').checked;
+      const cb=document.getElementById('clr-bk').checked;
+      const cn=document.getElementById('clr-na').checked;
+      if(!cp&&!cb&&!cn){alert('Select at least one option to clear.');return;}
+      let msg='Are you sure you want to clear:\\n';
+      if(cp) msg+='• All Transactions ('+PY.length+' records)\\n';
+      if(cb) msg+='• All Bookings ('+BK.length+' records)\\n';
+      if(cn) msg+='• All Audit Logs ('+NA.length+' records)\\n';
+      msg+='\\nThis CANNOT be undone!';
+      if(!confirm(msg))return;
+      if(cp)PY=[];
+      if(cb)BK=[];
+      if(cn)NA=[];
+      isSyncing=false;syncRetries=0;
+      sv();cdl();rn();
+      showSyncToast('✅ Data cleared — syncing to GitHub...');
+      setTimeout(()=>{if(GH_TOKEN&&GH_GIST_ID)cloudSave().then(()=>showSyncToast('☁️ Cleared & synced to GitHub!'));},400);
+    ">🗑️ Confirm Clear</button>
+  </div>
+</div>`;
+$("do").classList.remove("hd");
+}
+function cdl(){$("do").classList.add("hd");}
+
+// ===== INIT =====
+ld();
+// Load GitHub config from localStorage
+GH_TOKEN=localStorage.getItem("cp_gh_token")||"";
+GH_GIST_ID=localStorage.getItem("cp_gh_gist")||"";
+
+// PWA Install
+let dip;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();dip=e;
+  const b=document.getElementById("pwa-btn");
+  if(b)b.style.display="flex";
+});
+function installPWA(){
+  if(dip){
+    dip.prompt();
+    dip.userChoice.then(()=>{
+      dip=null;
+      const b=document.getElementById("pwa-btn");
+      if(b)b.style.display="none";
+    });
+  }
+}
+</script>
+</body>
+</html>
